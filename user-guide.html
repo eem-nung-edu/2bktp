@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Інструкція користувача симулятора REM: навігація, обладнання, панелі, схеми, навчання та віртуальні прилади.">
+<title>REM — інструкція користувача</title>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#1c2528;
+  --ink-secondary:#425458;
+  --muted:#64787c;
+  --accent:#086b60;
+  --accent-soft:#e6f2ee;
+  --line:#d0deda;
+  --paper:#ffffff;
+  --wash:#f4f2ec; /* Warm, comfortable educational reading background instead of stark white */
+  --subtle:#ebf4f0;
+  --kbd-bg:#f6faf8;
+  --kbd-border:#b8cac4;
+  --kbd-ink:#153b34;
+  --warn-bg:#fdf6ec;
+  --warn-border:#b97826;
+  --focus:#d29426;
+  --hero-grad:linear-gradient(135deg,#e2efe9,#f5f7f0);
+  --placeholder-bg:repeating-linear-gradient(135deg,#f4f7f4,#f4f7f4 12px,#eceff0 12px,#eceff0 24px);
+  --placeholder-border:#adc4bc;
+  --badge-bg:rgba(255,255,255,0.9);
+  --badge-border:#bcd5cd;
+  --nav:290px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px;font-size:16px}
+body{margin:0;background:var(--wash);color:var(--ink);font:1.06rem/1.72 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;overflow-x:hidden}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+h1,h2,h3,h4{line-height:1.28;letter-spacing:-.015em;font-weight:700;color:var(--ink)}
+h1{font-size:clamp(2rem,3vw,2.5rem);max-width:36ch;margin:12px 0 14px}
+h2{font-size:clamp(1.5rem,2vw,1.8rem);margin:0 0 20px}
+h3{font-size:1.22rem;margin:32px 0 12px;scroll-margin-top:24px}
+h4{font-size:1.05rem;margin:22px 0 8px;font-weight:600}
+p{margin:12px 0;max-width:74ch}
+ul,ol{padding-left:26px;max-width:74ch}
+li{margin:7px 0}
+strong{font-weight:650}
+kbd{display:inline-block;padding:2px 7px;border:1px solid var(--kbd-border);border-bottom-width:2px;border-radius:5px;background:var(--kbd-bg);color:var(--kbd-ink);font:600 .86em/1.55 ui-monospace,"JetBrains Mono",monospace;white-space:nowrap}
+code{font-size:.9em;font-family:ui-monospace,"JetBrains Mono",monospace;overflow-wrap:anywhere}
+.skip{position:fixed;left:12px;top:-100px;z-index:30;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px 14px}
+.skip:focus{top:12px}
+.shell{max-width:1420px;margin:auto;display:grid;grid-template-columns:var(--nav) minmax(0,1fr);gap:32px;padding:28px 32px}
+.side{position:sticky;top:20px;max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain;align-self:start;padding:8px 6px 20px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.mark{display:grid;place-items:center;width:46px;height:46px;flex-shrink:0;background:var(--accent);color:#fff;border-radius:10px;font-weight:700;font-size:16px;letter-spacing:.03em}
+.brand strong{font-size:1.02rem;display:block;line-height:1.25}
+.brand small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.side summary{font-weight:700;font-size:15px;cursor:pointer;padding:6px 0;user-select:none;color:var(--ink)}
+.side nav ol{list-style:none;padding:0;margin:8px 0}
+.side nav li{margin:0}
+.side nav a{display:block;padding:7px 12px;border-left:3px solid transparent;border-radius:0 6px 6px 0;color:var(--ink-secondary);text-decoration:none;font-size:14.5px;line-height:1.45;font-weight:500}
+.side nav a:hover,.side nav a[aria-current]{background:var(--accent-soft);border-left-color:var(--accent);color:var(--accent);font-weight:700}
+.side nav .sub{padding-left:22px;font-size:13.5px}
+.side-note{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:18px}
+.main{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,0.03)}
+.hero{padding:40px 46px 32px;background:var(--hero-grad);border-bottom:1px solid var(--line);border-radius:13px 13px 0 0}
+.eyebrow{font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+.lead{font-size:1.12rem;max-width:72ch;color:var(--ink-secondary);margin:8px 0 0}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.meta span{border:1px solid var(--badge-border);border-radius:30px;padding:3px 12px;font-size:12.5px;background:var(--badge-bg);color:var(--ink-secondary);font-weight:500}
+.chapter{padding:38px 46px;border-bottom:1px solid var(--line);scroll-margin-top:20px}
+.chapter:last-of-type{border-bottom:0}
+.chapter-num{display:block;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:8px}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;border:1px solid var(--line);border-radius:9px;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:.95rem;line-height:1.55}
+th,td{text-align:left;vertical-align:top;padding:12px 15px;border-bottom:1px solid var(--line)}
+th{background:var(--subtle);font-weight:650;color:var(--ink)}
+tr:last-child td{border-bottom:0}
+.table-wrap table{min-width:540px}
+.callout{background:var(--accent-soft);border-left:4px solid var(--accent);padding:15px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:.98rem;max-width:74ch}
+.callout strong{display:block;margin-bottom:4px;font-weight:700}
+.callout p{margin:4px 0}
+.condition{background:var(--warn-bg);border-color:var(--warn-border)}
+.small{font-size:.9rem;color:var(--muted)}
+.back{display:inline-block;font-size:13.5px;margin-top:20px;text-decoration:none;font-weight:600}
+.figure{margin:22px 0;max-width:74ch}
+.placeholder{min-height:100px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:16px;border:1px dashed var(--placeholder-border);border-radius:9px;background:var(--placeholder-bg);color:var(--ink-secondary);text-align:center;font-size:13px}
+.figure figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.figure a{display:block;cursor:zoom-in}
+.figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+details.extra{border:1px solid var(--line);border-radius:9px;padding:12px 16px;margin:16px 0;max-width:74ch}
+details.extra>summary{cursor:pointer;font-weight:650}
+.procedure{border-top:1px solid var(--line);padding-top:6px;margin-top:20px}
+.footer{padding:24px 46px;background:var(--subtle);font-size:13px;color:var(--muted);border-top:1px solid var(--line);border-radius:0 0 13px 13px}
+.keyline{height:4px;width:56px;background:var(--accent);border-radius:3px;margin-bottom:16px}
+@media(max-width:1050px){
+  :root{--nav:230px}
+  .shell{gap:20px;padding:18px}
+  .hero,.chapter{padding:30px 28px}
+  .footer{padding:22px 28px}
+}
+@media(max-width:768px){
+  html{scroll-padding-top:112px}
+  .shell{display:block;padding:10px}
+  .side{position:sticky;top:8px;z-index:20;max-height:none;overflow:visible;padding:0;margin-bottom:12px;background:var(--wash)}
+  .brand{margin-bottom:8px;padding:4px 4px 0}
+  .side-note{display:none}
+  #toc{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+  #toc summary{padding:4px 2px;display:flex;align-items:center;justify-content:space-between}
+  .side nav ol{display:grid;grid-template-columns:1fr;gap:2px;max-height:60dvh;overflow-y:auto;margin:8px 0 4px}
+  .side nav a{padding:9px 11px;font-size:14.5px}
+  .side nav .sub{padding-left:20px;font-size:13.5px}
+  .main{border-radius:12px}
+  .hero{border-radius:11px 11px 0 0;padding:24px 18px}
+  .chapter{padding:24px 18px}
+  .footer{border-radius:0 0 11px 11px;padding:18px}
+}
+@media(max-width:380px){
+  .hero,.chapter{padding:20px 14px}
+  th,td{padding:9px 11px}
+  .mark{width:40px;height:40px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#about">Перейти до тексту</a>
+<div class="shell">
+<aside class="side" aria-label="Навігація посібником">
+<div class="brand"><span class="mark" aria-hidden="true">REM</span><div><strong>Інструкція користувача</strong><small>Симулятор підстанції · V44.21</small></div></div>
+<details id="toc" open><summary>Зміст</summary><nav aria-label="Зміст"><ol>
+<li><a href="#about">Про симулятор</a></li>
+<li><a href="#start">1. Початок роботи та навігація</a></li>
+<li><a class="sub" href="#keys">Клавіші й взаємодія</a></li>
+<li><a class="sub" href="#graphics">Налаштування графіки</a></li>
+<li><a href="#plant">2. Обладнання підстанції</a></li>
+<li><a class="sub" href="#lv-devices">Апарати РП‑0,4 кВ</a></li>
+<li><a href="#panels">3. Панелі, схеми та керування</a></li>
+<li><a class="sub" href="#schemes">Оперативна й однолінійна схеми</a></li>
+<li><a class="sub" href="#local-control">Місцеві чеклісти КРУ</a></li>
+<li><a class="sub" href="#ars-service">Комутація ПВР і заміна NH</a></li>
+<li><a href="#learning">4. Навчання</a></li>
+<li><a class="sub" href="#procedures">Основні процедури</a></li>
+<li><a class="sub" href="#vt-training">Навчання для ТН</a></li>
+<li><a href="#instruments">5. Прилади</a></li>
+<li><a class="sub" href="#wega">CPI plus і CPI plus/R</a></li>
+<li><a class="sub" href="#orion">ORION 3.1</a></li>
+<li><a class="sub" href="#other-instruments">Інші прилади та індикатори</a></li>
+<li><a href="#help">6. Типові труднощі</a></li>
+<li><a href="#reference">Коротка пам’ятка</a></li>
+</ol></nav></details>
+<p class="side-note">Редакція 8 · 08.12.2026</p>
+</aside>
+<main class="main" id="main">
+<header class="hero"><div class="keyline"></div><span class="eyebrow">Посібник із керування</span><h1>REM — інструкція користувача</h1><p class="lead">Як орієнтуватися у 3D-підстанції, працювати з панелями та схемами, проходити навчальні процедури й користуватися віртуальними приладами.</p><div class="meta"><span>Симулятор V44.21</span><span>Український інтерфейс</span><span>Редакція 8</span></div></header>
+
+<section class="chapter" id="about"><span class="chapter-num">Перед початком</span><h2>Про симулятор</h2>
+<p>REM відтворює двотрансформаторну підстанцію 10/0,4 кВ. У програмі можна оглядати обладнання ззовні й усередині приміщень, виконувати доступні перемикання, спостерігати за показниками та сигналізацією, користуватися схемами й проходити навчальні процедури.</p>
+<p>Посібник описує дії в симуляторі. У навчанні порядок операцій задає плеєр. Для робіт на реальній підстанції керуйтеся затвердженою програмою робіт.</p>
+<p>Робота починається у відкритій сторінці симулятора. Усі назви кнопок нижче наведено для українського інтерфейсу.</p>
+<p>Опис відповідає збірці V44.21 r96. Частина ілюстрацій показує попереднє виконання шаф та інтерфейсу. Для виконання кроку звіряйте його текст із підписом на апараті в поточній сцені. Натисніть ілюстрацію, щоб відкрити її в повному розмірі.</p>
+<div class="callout"><strong>З чого почати</strong><p>Ознайомтеся з <a href="#keys">клавішами</a>, виберіть потрібну <a href="#locations">точку огляду</a>, а потім відкрийте <a href="#dispatcher">пульт диспетчера</a> або <a href="#learning">«Навчання»</a>. Для роботи з ORION перейдіть до <a href="#orion">пункту 5.2</a>.</p></div>
+</section>
+
+<section class="chapter" id="start"><span class="chapter-num">Розділ 01</span><h2>Початок роботи та навігація</h2>
+<h3 id="first-screen">1.1. Початковий екран</h3>
+<ol><li>Під час першого відкриття виберіть <strong>«Українська»</strong> на екрані «Оберіть мову». Кнопка <strong>«Пропустити»</strong> також продовжує запуск українською.</li><li>Стежте за індикатором унизу екрана. Він показує поточний етап і скільки етапів залишилося після нього. Під час визначення якості графіки симулятор застосовує збережений вибір, перевіряє пристрій або вимірює FPS.</li><li>На екрані «Якість графіки» прочитайте вибраний рівень. Якщо запропоновано перейти з «Середньої» на «Високу», натисніть <strong>«Так»</strong>, щоб перемкнутися, або <strong>«Ні»</strong>, щоб лишити «Середню». Коли пропозиції немає, натисніть <strong>«ОК»</strong>.</li><li>Почніть огляд території або виберіть потрібну точку в нижньому списку.</li></ol>
+<p>Після першого запуску симулятор запам’ятовує вибрані налаштування. Зміна мови перезавантажує сторінку. Після перезавантаження повторіть незавершений замір, якщо цього просить плеєр.</p>
+<p>Розташування основних елементів показано на <a href="#fig-01">рис. 1</a>.</p>
+<figure class="figure" id="fig-01" data-image="img/01-main-screen.webp">
+<a href="img/01-main-screen.webp" target="_blank" rel="noopener"><img src="img/01-main-screen.webp" alt="Головний екран із 3D-сценою, верхньою та нижньою панелями й мінікартою." width="1280" height="1000" loading="lazy" decoding="async"></a>
+<figcaption>Рис. 1. Основні області робочого екрана.</figcaption></figure>
+
+<h3 id="keys">1.2. Клавіші й огляд мишкою</h3>
+<p>Натисніть <strong>«Огляд мишкою»</strong>, щоб увімкнути огляд. Рух миші повертає камеру. Наведіть центр огляду на потрібний орган керування й натисніть ліву кнопку миші або <kbd>F</kbd>. Якщо трохи затримати наведення, з’явиться підказка з назвою та призначенням елемента.</p>
+<p>Клацання у вільній області сцени також активує огляд. Окремі елементи, зокрема індикатори CPI plus та настінні матеріали, можуть реагувати на перше натискання одразу. Для переходу до кнопок панелей звільніть курсор клавішею <kbd>Esc</kbd>.</p>
+<div class="table-wrap"><table><thead><tr><th>Клавіша</th><th>Дія</th><th>Примітка</th></tr></thead><tbody>
+<tr><td><kbd>W</kbd> / <kbd>↑</kbd>, <kbd>S</kbd> / <kbd>↓</kbd></td><td>Рух уперед / назад</td><td>У напрямку огляду; у звичайному режимі — по підлозі або території.</td></tr>
+<tr><td><kbd>A</kbd> / <kbd>←</kbd>, <kbd>D</kbd> / <kbd>→</kbd></td><td>Рух ліворуч / праворуч</td><td>Бічне переміщення.</td></tr>
+<tr><td><kbd>F</kbd></td><td>Взаємодія</td><td>З елементом у центрі огляду.</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Звільнити огляд або закрити активне вікно</td><td>Якщо відкрито панель чи діалог, спочатку закривається відповідний елемент. За потреби натисніть ще раз.</td></tr>
+<tr><td><kbd>C</kbd></td><td>Змінити режим пересування</td><td>Звичайний рух ↔ вільний політ.</td></tr>
+<tr><td><kbd>Z</kbd></td><td>Присісти / підвестися</td><td>У звичайному режимі пересування.</td></tr>
+<tr><td><kbd>E</kbd> / <kbd>Space</kbd></td><td>Піднятися</td><td>У режимі польоту.</td></tr>
+<tr><td><kbd>Q</kbd> / <kbd>Shift</kbd></td><td>Опуститися</td><td>У режимі польоту.</td></tr>
+<tr><td><kbd>J</kbd> / <kbd>Tab</kbd></td><td>Відкрити / сховати пульт диспетчера</td><td>Коли фокус не перебуває у полі або активному діалозі.</td></tr>
+<tr><td><kbd>R</kbd></td><td>Зняти / повернути дах</td><td>Для огляду розміщення обладнання.</td></tr>
+<tr><td><kbd>V</kbd></td><td>Змінити прозорість стін</td><td>Режим огляду внутрішнього компонування.</td></tr>
+<tr><td><kbd>H</kbd></td><td>Сховати / показати панелі</td><td>Також доступні екранні кнопки.</td></tr>
+</tbody></table></div>
+<p>Літерні клавіші відповідають фізичним позиціям клавіатури, тому перемикати українську розкладку на англійську не потрібно. Під час введення у поля, роботи з діалогами й деякими панелями клавіші руху не керують сценою. Щоб повернутися до переміщення, закрийте відповідну панель та активуйте огляд.</p>
+<div class="callout"><strong>Огляд і робочий доступ</strong><p>Політ та напівпрозорі стіни зручні для демонстрації компонування. Для підключення ORION і роботи з вимірювальними гніздами поверніться до звичайного режиму, вимкніть напівпрозорі стіни й підійдіть до фасаду комірки.</p></div>
+
+<h3 id="locations">1.3. Швидкий перехід і мінікарта</h3>
+<p>У нижній панелі відкрийте список <strong>«Точка огляду»</strong> та виберіть місце. Доступні територія, входи до приміщень, комірки Т1/Т2, трансформатори Т1/Т2, РП‑0,4 кВ / АВР, прилади вводу, АСКОЕ та огляд згори. Вибір точки зберігає поточний режим пересування. Для огляду з висоти спочатку ввімкніть <strong>«Вільний політ»</strong>, а потім виберіть <strong>«Згори»</strong>.</p>
+<p>Для входу до приміщення відкрийте його двері натисканням у сцені. Якщо двері зупинилися під час руху, відійдіть від траєкторії їх відкривання.</p>
+<p>Мінікарта показує ваше положення та напрямок огляду. Вона призначена для орієнтування; натискання на неї не переміщує користувача. У польоті та під час роботи з деякими панелями мінікарта приховується автоматично. Список точок і мінікарту показано на <a href="#fig-02">рис. 2</a>.</p>
+<figure class="figure" id="fig-02" data-image="img/02-navigation.webp">
+<a href="img/02-navigation.webp" target="_blank" rel="noopener"><img src="img/02-navigation.webp" alt="Вибрана точка огляду та положення на мінікарті." width="1280" height="1000" loading="lazy" decoding="async"></a>
+<figcaption>Рис. 2. Швидкий вибір місця та орієнтування на території.</figcaption></figure>
+
+<h3 id="touch">1.4. Телефон і планшет</h3>
+<p>Для руху використовуйте екранний джойстик: відхилення вперед/назад переміщує користувача, бічне відхилення повертає його. Для огляду проведіть пальцем по вільній області сцени. Коротке торкання інтерактивного елемента виконує доступну дію.</p>
+<p>Точки огляду, режим пересування та присідання доступні в нижній панелі. У польоті з’являються окремі кнопки підйому й опускання: утримуйте потрібну кнопку для руху по висоті. Відкриті панелі можуть закривати або приховувати сенсорне керування сценою. Для повернення до руху закрийте панель.</p>
+<p>На вузькому екрані картки ORION та індикатора можуть показуватися по черзі. Перемикайте їх кнопкою <strong>«ORION 3.1»</strong> або кнопкою з назвою індикатора потрібної комірки; короткий результат ORION залишається доступним.</p>
+
+<h3 id="graphics">1.5. Налаштування графіки й інтерфейсу</h3>
+<ol><li>Натисніть <strong>«Налаштування»</strong> у верхній панелі.</li><li>За потреби змініть тему панелей і звук.</li><li>У розділі графіки виберіть рівень якості. Якщо автоматично встановлено нижчий рівень, а пристрій працює плавно, спробуйте <strong>високу якість</strong>.</li><li>Перевірте рух і огляд усередині приміщень. За помітних затримок поверніть нижчий рівень.</li></ol>
+<div class="table-wrap"><table><thead><tr><th>Параметр</th><th>Для чого потрібен</th></tr></thead><tbody>
+<tr><td>Масштаб 3D у русі</td><td>70–100%. Задає мінімальну роздільність під час тривалого руху. Після зупинки масштаб плавно повертається до 100%. Значення 100% вимикає зниження.</td></tr>
+<tr><td>Поріг розміру деталей для тіней</td><td>Лише у «Високій». 100% зберігає початковий відбір. Зменшення порога до 25% дозволяє дрібнішим деталям відкидати тіні. Позначка «+» показує додаткові деталі в усій сцені. Зміни діють після відпускання повзунка.</td></tr>
+<tr><td>Тіні дверей без паузи</td><td>Лише у «Високій». Увімкніть для оновлення тіней під час відкривання та закривання. Це збільшує навантаження на відеокарту. Вхідні двері обох залів відкриваються за кліком і зачиняються, коли прохід вільний.</td></tr>
+<tr><td>Якість графіки</td><td>Вибір рівня деталізації та навантаження на пристрій. Доступні «Економна», «Середня» та «Висока». «Висока» додає виразніші відблиски, тіні в приміщеннях і рельєф поверхонь. Вибір можна змінити в налаштуваннях.</td></tr>
+<tr><td>Затемнення всередині шаф</td><td>Виберіть значення від 0 до 100% для поточного профілю. Типове значення 75%. Для порівняння встановіть 0%. При відкриванні дверей затемнення слабшає. У режимі «Прозорі шафи» воно вимикається.</td></tr>
+<tr><td>Прозорі корпуси й дверцята шаф</td><td>У блоці «Графіка» відкрийте «Деталізація обладнання» й увімкніть цю галочку, щоб побачити апарати й шини крізь зачинені панелі. Для дії всередині відсіку відкрийте дверцята звичайним способом. Цей самий режим вмикає кнопка «Прозорі шафи» на нижній панелі. Ефект діє в залі, де ви перебуваєте.</td></tr>
+<tr><td>Оперативна схема в залі КРУ</td><td>У розділі «Настінна схема» вмикає або приховує додаткову схему в РУ-10 кВ. Початкова видимість залежить від профілю графіки, а свій вибір можна задати окремо. Зміна діє без перезапуску й не приховує схему в РП‑0,4 кВ.</td></tr>
+<tr><td>Гібридні матеріали</td><td>Спрощують частину матеріалів сцени й можуть покращити плавність на слабших пристроях, зокрема телефонах. Порівняйте плавність руху до й після перемикання.</td></tr>
+<tr><td>IBL</td><td>Відбиття оточення можна ввімкнути в «Середній». У «Високій» вони ввімкнені типово.</td></tr>
+<tr><td>Динамічні інтер’єрні тіні</td><td>Доступні у «Високій». Вимкнення прибирає розрахунок тіней кімнатних ламп. Сонячні тіні зберігаються.</td></tr>
+<tr><td>FPS і Draw calls</td><td>Показники для оцінки навантаження та плавності. Для звичайної роботи їх можна приховати.</td></tr>
+<tr><td>Вимкнути згладжування MSAA</td><td>Зменшує навантаження ціною менш гладких країв об’єктів. Зміна потребує перезапуску програми.</td></tr>
+<tr><td>Повторна перевірка графіки</td><td>Дозволяє повторити оцінювання якості; відповідні засоби розташовані у розгорнутому блоці звіту.</td></tr>
+</tbody></table></div>
+<p>Елементи налаштування графіки показано на <a href="#fig-03">рис. 3</a>.</p>
+<figure class="figure" id="fig-03" data-image="img/03-settings.webp">
+<a href="img/03-settings.webp" target="_blank" rel="noopener"><img src="img/03-settings.webp" alt="Вікно налаштувань із вибраною якістю «Висока» й увімкненою настінною схемою в залі КСО." width="1440" height="1540" loading="lazy" decoding="async"></a>
+<figcaption>Рис. 3. Якість графіки «Висока» та параметр «Оперативна схема в залі КРУ».</figcaption></figure>
+<a class="back" href="#toc">↑ До змісту</a></section>
+
+<section class="chapter" id="plant"><span class="chapter-num">Розділ 02</span><h2>Обладнання підстанції</h2>
+<p>У моделі представлено два вводи 10 кВ, дві секції шин 10 кВ, два трансформатори по <strong>630 кВА</strong>, дві секції 0,4 кВ та десять відхідних ліній. Трансформатори мають групу з’єднання <strong>Dyn11</strong> (Д/Ун-11 на частині підписів). Від X0 кожного трансформатора четверта смуга шинопроводу приходить на суцільну ізольовану шину N. У секційній шафі одна болтова перемичка <strong>ЦТЗ · N–PE</strong> приєднує N до PE/ГЗШ. ЦТЗ у тренажері є монтажним з’єднанням. Баки трансформаторів і кожухи шинних мостів мають окремі захисні приєднання. Шини <strong>N</strong> (нейтральна) та <strong>PE</strong> (захисна) показано окремо й безперервними.</p>
+<figure aria-label="З’єднання нейтралей у РП‑0,4 кВ">
+<svg viewBox="0 0 660 158" role="img" aria-labelledby="cep-title" style="width:100%;max-width:660px">
+<title id="cep-title">Обидва X0 з’єднані шиною N. Єдина перемичка у ШС з’єднує N і PE.</title>
+<g fill="none" stroke="#366990" stroke-width="3"><path d="M100 34H560 M330 34V64H482"/></g>
+<path d="M330 64V112" fill="none" stroke="#996333" stroke-width="5"/>
+<path d="M100 112H560" fill="none" stroke="#36734b" stroke-width="4"/>
+<g fill="#366990"><circle cx="330" cy="34" r="5"/><circle cx="330" cy="64" r="5"/></g><circle cx="330" cy="112" r="5" fill="#36734b"/>
+<g fill="currentColor" font-size="15" font-family="sans-serif"><text x="20" y="39">ТА1 · X0</text><text x="568" y="39">X0 · ТА2</text><text x="330" y="21" text-anchor="middle">Суцільна ізольована N</text><text x="492" y="69">N до навантажень</text><text x="341" y="93">ЦТЗ у ШС</text><text x="330" y="139" text-anchor="middle">PE / ГЗШ · корпуси обладнання та контур заземлення</text></g>
+</svg></figure>
+<h3>2.1. Основні зв’язки</h3>
+<p>У КРУ 10 кВ ввідні приєднання В1 і В2 живлять свої секції шин через вакуумні вимикачі QF-IN1 і QF-IN2. Від шин через вимикачі QF-T1 і QF-T2 живляться трансформатори Т1 і Т2. На стороні 0,4 кВ кожний трансформатор подає напругу на свою секцію через ввідний автомат QF-LV.</p>
+<p>Секції 10 кВ з’єднуються через секційний вимикач і роз’єднувачі секційного зв’язку. Секції 0,4 кВ мають окремий секційний автомат. У нормальному режимі секційні вимикачі розімкнені. Наявність секційного зв’язку не означає, що будь-яке його ввімкнення дозволено: програма перевіряє поточну конфігурацію й блокування.</p>
+<div class="table-wrap"><table><thead><tr><th>Група</th><th>Склад і призначення</th></tr></thead><tbody>
+<tr><td>КРУ 10 кВ</td><td>Комірки №1–6 у порядку ряду: В1, Т1, СВ, СР, Т2, В2. У комірці №3 — секційний вимикач QF-S10, у №4 — роз’єднувальний візок QS-S10-2. Шинні ТН секцій розміщені в №3 і №4.</td></tr>
+<tr><td>Т1 / Т2</td><td>Перетворення 10 кВ у 0,4 кВ. У сцені доступні огляд трансформаторних камер, табличок та індикації.</td></tr>
+<tr><td>РП‑0,4 кВ</td><td>Ввідні й секційний автомати, засоби АВР, вимірювання та відхідні лінії. Перші п’ять ліній віднесено до секції I, решту — до секції II.</td></tr>
+<tr><td>ТТ і ТН</td><td>Трансформатори струму живлять кола вимірювання, обліку та захисту. Для шинних трансформаторів напруги BA-B1 і BA-B2 є окремі панелі керування та навчання.</td></tr>
+<tr><td>РЗА й АВР</td><td>Easergy P3U30 застосовано на В1, В2, Т1 і Т2. РЗЛ-05.А11 працює в шафі СВ на секційному вимикачі 10 кВ. Zelio Logic показує роботу АВР 0,4 кВ.</td></tr>
+<tr><td>ШОТ</td><td>Шафа оперативного живлення 110 В DC із випрямлячем та акумуляторною батареєю; живить відповідні кола керування й термінали.</td></tr>
+<tr><td>ШВП</td><td>Шафа власних потреб із груповими автоматами для освітлення, розеток, обігріву та живлення ШОТ і АСКОЕ.</td></tr>
+<tr><td>Облік та АСКОЕ</td><td>Лічильники GAMA 300, аналізатори PM5110, відображення енергії та вузол обміну даними.</td></tr>
+</tbody></table></div>
+<p>Розміщення основних груп обладнання показано на <a href="#fig-04">рис. 4</a>. Роботу зі схемою описано в <a href="#schemes">пункті 3.3</a>.</p>
+<figure class="figure" id="fig-04" data-image="img/04-equipment-layout-enhanced.webp">
+<a href="img/04-equipment-layout-enhanced.webp" target="_blank" rel="noopener"><img width="1280" height="900" src="img/04-equipment-layout-enhanced.webp" alt="Вигляд підстанції згори зі знятим дахом і напівпрозорими стінами." loading="lazy" decoding="async"></a>
+<figcaption>Рис. 4. Загальне компонування підстанції з викотними комірками КРУ 10 кВ.</figcaption></figure>
+<h3>2.2. Як визначити потрібний апарат</h3>
+<p>Зіставте номер комірки, назву приєднання та позначення апарата. У верхньому релейному відсіку доступні органи керування й індикація. За середніми дверима — відсік візка, за нижніми — кабельний або шинний відсік залежно від комірки.</p>
+<figure class="figure" id="fig-05" data-image="img/05-kru-facade-enhanced.webp">
+<a href="img/05-kru-facade-enhanced.webp" target="_blank" rel="noopener"><img width="1256" height="883" src="img/05-kru-facade-enhanced.webp" alt="Ряд комірок КРУ 10 кВ із зачиненими релейними, середніми та нижніми дверима." loading="lazy" decoding="async"></a>
+<figcaption>Рис. 5. Ряд комірок КРУ 10 кВ. На фасадах видно верхні релейні, середні та нижні двері.</figcaption></figure>
+<p>Для огляду комірок зсередини натисніть <strong>«Прозорі шафи»</strong> на нижній панелі. Крізь напівпрозорі двері та панелі видно, як розташовані викотні апарати, шини й проводка вторинних кіл (<a href="#fig-05a">рис. 5а</a>). Для роботи всередині відсіку відчиніть його двері у штатному порядку.</p>
+<figure class="figure" id="fig-05a" data-image="img/05a-kru-transparent-cabinets.webp">
+<a href="img/05a-kru-transparent-cabinets.webp" target="_blank" rel="noopener"><img width="1129" height="802" src="img/05a-kru-transparent-cabinets.webp" alt="КРУ 10 кВ з напівпрозорими панелями. Усередині видно викотні апарати, шини та проводку вторинних кіл." loading="lazy" decoding="async"></a>
+<figcaption>Рис. 5а. Внутрішнє компонування КРУ 10 кВ у режимі «Прозорі шафи».</figcaption></figure>
+
+<p>Візки вакуумних вимикачів VD4/P і роз’єднувальний візок QS-S10-2 мають робоче, контрольне (<strong>ТЕСТ</strong>) і ремонтне (<strong>РЕМ</strong>) положення. У ремонтному положенні візок вилучено на сервісний візок. QS-S10-2 не має кнопок вимикача. Стан його контактів і секційного вимикача перевіряйте за окремими покажчиками.</p>
+<p>Зіставляйте назву приєднання, табличку шафи, підказку при наведенні та позначення на схемі. Для однолінійного креслення передбачено варіанти <strong>DSTU</strong> і <strong>GOST</strong>. Статичні схеми на дверцятах комірок використовують позначення ГОСТ і не є живою індикацією положень.</p>
+<p>Короткі відповідності наведено в <a href="#designations">пам’ятці</a>. Для перевірки стану після команди використовуйте оперативну схему або індикацію апарата.</p>
+<h3 id="lv-devices">2.3. Апарати РП‑0,4 кВ</h3>
+<p>Ввідні QF-LV1 і QF-LV2 та секційний QF-S04 виконані як викочувані <strong>MasterPacT MTZ1</strong>. Штатні положення шасі описано в <a href="#mtz-rack">пункті 3.4</a>. П’ять ліній F1–F5 живляться від секції I, а F6–F10 — від секції II. Триполюсні апарати комутують L1–L3. Нейтраль N і захисний провідник PE прокладено через окремі шини.</p>
+<p>Виконання вимикачів-роз’єднувачів і номінали плавких вставок gG у початковій конфігурації:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Лінії</th><th scope="col">Виконання ARS</th><th scope="col">Типорозмір вставки</th><th scope="col">Номінал</th></tr></thead><tbody>
+<tr><td>F1, F2, F6, F7</td><td>ARS-2</td><td>NH2 gG</td><td>315 А</td></tr>
+<tr><td>F3, F8</td><td>ARS-1</td><td>NH1 gG</td><td>200 А</td></tr>
+<tr><td>F4, F9</td><td>ARS-1</td><td>NH1 gG</td><td>125 А</td></tr>
+<tr><td>F5</td><td>ARS-00</td><td>NH00 gG</td><td>80 А</td></tr>
+<tr><td>F10</td><td>ARS-00</td><td>NH00 gG</td><td>100 А</td></tr>
+</tbody></table></div>
+<p>Номінал NH у таблиці стосується вставки. Поточний струм лінії дивіться на схемі або на пульті. Під час навчання звіряйте номер фідера, типорозмір і номінал із карткою плеєра.</p>
+<ul>
+<li><strong>ЩО-90-В1 / В2.</strong> Лампи під написом «Напруга вводу (до QF-LV)» показують напругу перед відповідним вимикачем. HLR і HLG показують підтверджене замкнене та розімкнене положення. У CD обидві згасають. «ШУ 110 В» показує живлення кола керування після QA-ШУ.</li>
+<li><strong>ЩО-90-С.</strong> На фасаді видно напругу вводів, положення QF-LV1, QF-LV2 і QF-S04, живлення та готовність АВР, аварію або блокування й факт розвантаження. Ключ SA1 задає режим АВР. «СКИД. АВР» скидає стан автоматики за виконаних умов, «ПОВЕРН.» повертає автоматично скинуті споживачі після відновлення роздільного живлення без перевантаження.</li>
+<li><strong>ЩО-90-Л1 / Л2.</strong> Три лампи L1–L3 показують напругу на фазах відповідної секції шин 0,4 кВ. Лампа своєї фази в моделі світиться за напруги понад 80 В відносно землі.</li>
+<li><strong>ШВП.</strong> Лампа «~230 В · ЖИВЛ.» показує живлення щита від вибраного джерела власних потреб.</li>
+</ul>
+<p><strong>Як читати лампи при резервуванні.</strong> Якщо Т1 виведено й секцію I живить Т2 через QF-S04, у ЩО-90-Л1 можуть світитися всі три лампи напруги шин. Лампи «Напруга вводу (до QF-LV)» у ЩО-90-В1 згаснуть, коли зникне напруга з боку Т1. Саме розімкнення QF-LV1 ще не гасить лампи вводу, поки Т1 під напругою.</p>
+<a class="back" href="#toc">↑ До змісту</a></section>
+
+<section class="chapter" id="panels"><span class="chapter-num">Розділ 03</span><h2>Панелі, схеми та керування</h2>
+<h3>3.1. Верхня й нижня панелі</h3>
+<div class="table-wrap"><table><thead><tr><th>Елемент</th><th>Призначення</th></tr></thead><tbody>
+<tr><td>Огляд мишкою</td><td>Активує огляд сцени; Esc повертає вільний курсор.</td></tr>
+<tr><td>Пульт Дисп.</td><td>Відкриває або приховує пульт диспетчера.</td></tr>
+<tr><td>Зняти дах / напівпрозорі стіни</td><td>Допомагають оглянути компонування підстанції.</td></tr>
+<tr><td>Налаштування</td><td>Мова, тема панелей, звук і параметри графіки.</td></tr>
+<tr><td>Довідка</td><td>Коротка довідка, український посібник в окремій вкладці й перехід до теорії підстанції.</td></tr>
+<tr><td>Сховати панелі</td><td>Звільняє екран для огляду. Повернення — екранною кнопкою або H.</td></tr>
+<tr><td>Точка огляду</td><td>Швидкий перехід до потрібної зони.</td></tr>
+<tr><td>Вільний політ / звичайний рух; присідання</td><td>Зміна способу пересування та висоти огляду.</td></tr>
+<tr><td>Прозорі шафи</td><td>Перемикає прозорість корпусів і дверцят, щоб оглянути обладнання крізь зачинені панелі.</td></tr>
+<tr><td>Навчання</td><td>Відкриває процедури й завдання.</td></tr>
+<tr><td>Прилади</td><td>Відкриває меню з ORION 3.1. Картку CPI plus відкривають натисканням індикатора на фасаді комірки.</td></tr>
+</tbody></table></div>
+<p>Назви частини кнопок змінюються разом зі станом функції. Відкриття іншої панелі може приховати попередню або згорнути навчальний плеєр.</p>
+
+<h3 id="dispatcher">3.2. Пульт диспетчера</h3>
+<p>Відкрийте пульт верхньою кнопкою або клавішею <kbd>J</kbd>. Пульт містить поточні показники, стани АВР й оперативного живлення, схему, органи керування вводами та лініями, журнал подій і спеціальні налаштування.</p>
+<ol><li>Знайдіть потрібне приєднання за заголовком.</li><li>Прочитайте показники та поточний стан апарата.</li><li>Натисніть потрібну доступну команду.</li><li>Дочекайтеся підтвердженого положення й перевірте індикацію або журнал. Якщо команда відхилена, прочитайте причину.</li></ol>
+<p>Кнопка джерела змінює його наявність у моделі. Профілі джерел задають навчальні відхилення живлення. Аварійні впливи, відмови, параметри захисту та фазові налаштування призначені для моделювання режимів і перевірки реакції автоматики.</p>
+<p>Кнопка <strong>«Повернути обладнання до нормального режиму роботи»</strong> відновлює нормальну конфігурацію моделі. Під час активної навчальної процедури спочатку потрібно її завершити або припинити.</p>
+<p>У блоці <strong>«Заміна вставок NH і повернення навантаження»</strong> розгорніть конкретний фідер F1–F10. Тут підтверджують зняття навантаження, розрив і відсутність напруги, а після замикання ПВР окремо повертають навантаження споживача. Ці дії стосуються лише вибраної лінії. Аварійне розвантаження АВР має окремі команди.</p>
+<p>Основні області пульта показано на <a href="#fig-06">рис. 6</a>.</p>
+<figure class="figure" id="fig-06" data-image="img/06-dispatcher-enhanced.webp">
+<a href="img/06-dispatcher-enhanced.webp" target="_blank" rel="noopener"><img width="1280" height="900" src="img/06-dispatcher-enhanced.webp" alt="Пульт диспетчера з показниками та оперативною схемою." loading="lazy" decoding="async"></a>
+<figcaption>Рис. 6. Поточні показники, стан АВР та оперативна схема на пульті.</figcaption></figure>
+
+<h3 id="schemes">3.3. Оперативна й однолінійна схеми</h3>
+<p>Натисніть <strong>«Відкрити схему»</strong> на пульті диспетчера або інтерактивну настінну схему в 3D. Вкладка «Оперативна схема» відкривається першою. На ній перевіряйте стан, а команди перемикання подавайте кнопками пульта або місцевими органами керування. Щоб прочитати проєктні зв’язки, перейдіть на вкладку «Однолінійна схема».</p>
+<p>У залі КРУ шукайте настінну схему й вимикач освітлення біля входу, з боку приміщення. Настінні схеми КРУ й РП‑0,4 кВ показують той самий оперативний стан підстанції. Для збільшення натисніть інтерактивну центральну ділянку будь-якої схеми. Параметр «Оперативна схема в залі КРУ» описано в <a href="#graphics">пункті 1.5</a>.</p>
+<p>Розташування схеми й вимикача видно на <a href="#fig-07">рис. 7</a>.</p>
+<figure class="figure" id="fig-07" data-image="img/07-kru-wall-scheme-enhanced.webp">
+<a href="img/07-kru-wall-scheme-enhanced.webp" target="_blank" rel="noopener"><img width="1280" height="900" src="img/07-kru-wall-scheme-enhanced.webp" alt="Вигляд на вхід із залу РУ-10 кВ. На внутрішньому боці стіни ліворуч у кадрі встановлено вимикач, праворуч — оперативну схему." loading="lazy" decoding="async"></a>
+<figcaption>Рис. 7. Вхід до залу РУ-10 кВ зсередини. Вимикач освітлення ліворуч у кадрі, оперативна схема праворуч.</figcaption></figure>
+<h4>Оперативне подання</h4>
+<p>Показує підтверджені стани апаратів і поточні вимірювання. Положення символу показує стан контакту, а колір провідника вказує на джерело живлення за легендою. Шукайте підпис апарата і звіряйте його з назвою шафи. Параметр <strong>«Рух струму»</strong> керує анімацією; на нижчих рівнях якості він може бути недоступним. Відсутність анімації сама по собі не є підтвердженням відсутності напруги.</p>
+<h4>Однолінійна схема</h4>
+<ol><li>Перейдіть на вкладку <strong>«Однолінійна схема»</strong>.</li><li>За потреби виберіть <strong>DSTU</strong> або <strong>GOST</strong>.</li><li>Для огляду поточних станів на цьому самому кресленні ввімкніть <strong>«Показати поточний режим роботи»</strong>. Без цього накладання відображається проєктне креслення.</li><li>Змініть масштаб кнопками <strong>−</strong> / <strong>+</strong> або натисніть <strong>«До ширини»</strong>. За збільшення прокручуйте область схеми.</li></ol>
+<p>У поданні поточного режиму доступні додаткові параметри оформлення: палітра, тло й анімація. Вони змінюють зображення, а не положення апаратів. Розгорнутий довідковий блок містить джерела й реєстр обладнання.</p>
+<h4>Схема на дверцятах і схема навчального кроку</h4>
+<p>На фасадній мнемосхемі показано зв’язки й позначення відповідної шафи за ГОСТ. Щоб перевірити стан контакту, зіставте положення рукоятки або показ індикатора з оперативною схемою. Схема плеєра відображає підтверджені стани та виділяє ділянку, з якою працює поточний крок. Для вимірювання звірте підсвічену ділянку з назвою приладу та номером комірки.</p>
+<h4>Друк і збереження схеми</h4>
+<p>Кнопка <strong>«Друк / PDF»</strong> відкриває окреме вікно з вибраним видом схеми та діалогом друку браузера. За потреби дозвольте відкриття цього вікна. У друкованій однолінійній схемі не передається екранне накладання поточного режиму: це креслення. Оперативне подання друкується окремим видом.</p>
+<p>На вкладці однолінійної схеми є <strong>«Завантажити SVG»</strong>. Файл містить креслення у вибраному стандарті без накладання поточного режиму. Перед використанням друку або SVG перевірте, яке подання вибрано.</p>
+<p>Органи керування вікном схем показано на <a href="#fig-08">рис. 8</a>.</p>
+<figure class="figure" id="fig-08" data-image="img/08-diagram-controls-enhanced.webp">
+<a href="img/08-diagram-controls-enhanced.webp" target="_blank" rel="noopener"><img width="1280" height="900" src="img/08-diagram-controls-enhanced.webp" alt="Однолінійна схема з вкладками, стандартом, поточним режимом, масштабом і друком." loading="lazy" decoding="async"></a>
+<figcaption>Рис. 8. Органи керування вікном схем.</figcaption></figure>
+
+<h3 id="local-control">3.4. Комірки й місцеві дії</h3>
+<p>Підійдіть до потрібної комірки. Вибір дверей визначає, який відсік або чекліст ви відкриєте.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Двері КРУ</th><th scope="col">Що доступно</th><th scope="col">Куди натиснути</th></tr></thead><tbody>
+<tr><td>Верхні</td><td>Релейний відсік, зокрема живлення РЗА й індикація.</td><td>Натисніть ручку або двері. Релейні двері відчиняються вільно.</td></tr>
+<tr><td>Середні</td><td>Чекліст виведення візка в ремонтне положення або повернення в робоче.</td><td>Натисніть чорну складну ручку вгорі дверей, щоб відкрити чекліст.</td></tr>
+<tr><td>Нижні</td><td>Чекліст підготовки робочого місця або завершення робіт і відновлення схеми.</td><td>Натисніть чорну складну ручку вгорі дверей, щоб відкрити чекліст.</td></tr>
+</tbody></table></div>
+<p>Коли крок вимагає <strong>відчинити</strong> середні чи нижні двері, виконайте дві дії: відкиньте верхню складну ручку, потім натисніть на самі двері. Прочитайте повідомлення, якщо доступ до відсіку заблоковано.</p>
+<p>Кнопка підсвітки в чеклісті показує потрібний орган керування в поточному залі. Якщо він на сусідній шафі, підійдіть до неї й виконайте дію на місці.</p>
+<p>На фасаді червона <strong>I</strong> подає команду ввімкнення вимикача, зелена <strong>O</strong> — вимкнення. Звіряйте покажчик QA. SA1 задає «МІСЦ. / ДИСТ.» там, де передбачено цей вибір. Перед поверненням АВР 10 кВ в АВТО переведіть зазначені в чеклісті SA1 у «ДИСТ.».</p>
+<h4>Переміщення візка</h4>
+<p>Після встановлення рукоятки ручного викочування поруч із нею з’являються кнопки напрямку ходу (<a href="#fig-09">рис. 9</a>).</p>
+<figure class="figure" id="fig-09" data-image="img/09-kru-manual-racking.webp">
+<a href="img/09-kru-manual-racking.webp" target="_blank" rel="noopener"><img width="642" height="446" src="img/09-kru-manual-racking.webp" alt="Знімна рукоятка ручного викочування та дві кнопки зі стрілками над дверима відсіку ТН I." loading="lazy" decoding="async"></a>
+<figcaption>Рис. 9. Рукоятка ручного викочування та кнопки напрямку ходу візка над відсіком шинного ТН I.</figcaption></figure>
+<ol>
+<li>Для ручного ходу відкрийте кришку гнізда приводу та вставте знімну рукоятку. У цьому положенні електропривід заблоковано.</li>
+<li>Натисніть <strong>◀</strong> для ходу в контрольне положення або <strong>▶</strong> для ходу в робоче. Для зупинки натисніть <strong>STOP</strong> у місцевому чеклісті. Під час ручного ходу можна також повторно натиснути активну стрілку біля рукоятки у 3D.</li>
+<li>Дочекайтеся підтвердження положення. Зніміть рукоятку й закрийте кришку. За замкненого вимикача, відкритих силових дверей або невиконаних умов заземлення керуйтеся причиною блокування в чеклісті.</li>
+</ol>
+<p>Статус <strong>«Команду прийнято»</strong> означає, що симулятор ще чекає підтвердження положення. Поки триває хід, повторні команди напрямку в чеклісті заблоковані, а STOP доступний. Галочка біля кроку з’являється після підтвердження кінцевого положення. За відмови зворотного зв’язку перевірте повідомлення чекліста.</p>
+<p>Для переходу в ремонтне положення пристикуйте сервісний візок і виконайте кроки від’єднання та вилучення. Під час повернення зніміть передбачені чеклістом замки шторок, поверніть апарат на напрямні й відстикуйте сервісний візок. Кнопки I та O на корпусі VD4/P можна перевірити на вилученому вимикачі з від’єднаним X1. Перед поверненням він має бути розімкнений.</p>
+<figure class="figure" id="fig-10" data-image="img/10-kru-vd4-trolley-enhanced.webp"><a href="img/10-kru-vd4-trolley-enhanced.webp" target="_blank" rel="noopener"><img width="1280" height="900" src="img/10-kru-vd4-trolley-enhanced.webp" alt="Вакуумний вимикач VD4/P вилучено з комірки на сервісний візок." loading="lazy" decoding="async"></a><figcaption>Рис. 10. Вакуумний вимикач VD4/P вилучено з комірки на сервісний візок.</figcaption></figure>
+<h4>Повернення вводу та секційного зв’язку</h4>
+<p>Чекліст повернення В1 або В2 перевіряє напругу ввідного кабелю перед наступною комутацією.</p>
+<ul>
+<li><strong>Зовнішнє джерело вимкнене.</strong> Крок відкриє пульт і підсвітить кнопку джерела потрібного вводу.</li>
+<li><strong>Джерело ввімкнене, але напруга не підтверджена на всіх трьох фазах.</strong> Скористайтеся кнопкою «Показати CPI plus/R у 3D». Звірте L1, L2 і L3 на пульті та справність індикатора. До підтвердження напруги чекліст утримує наступні команди заблокованими.</li>
+</ul>
+<p>Коли напругу підтверджено, перевірте QF-S10. Якщо його розімкнене положення вже підтверджене, чекліст переходить до QF-IN. В іншому разі підійдіть до комірки №3, за потреби переведіть її SA1 у «МІСЦ.» і розімкніть QF-S10. Перед поверненням АВР 10 кВ в АВТО поверніть у «ДИСТ.» всі SA1, які перелічує чекліст. У чеклісті комірки №4 за спільним SA1 також переходьте до комірки №3.</p>
+<p>Для виведення трансформатора місцевий чекліст перевіряє відключення QF-LV та резерв через QF-S04. Якщо резерв доступний, а АВР 0,4 кВ у ручному режимі, чекліст підкаже, як заживити секцію. Якщо резерв фізично недоступний, модель показує причину й дозволяє перейти до QF-T після підтвердженого розімкнення QF-LV та переведення АВР 0,4 кВ у ручний режим.</p>
+<p>У нижніх відсіках комірок 3 і 4 тренажер перевіряє обидва шинні заземлювачі. ПЗ-10 на нижньому переході спільне для обох відсіків. Його встановлення та зняття відображаються в обох вікнах. Фасадні LRM у цих комірках показують стан відповідної секції шин.</p>
+<p>У релейному відсіку QF-M керує живленням електроприводу візка. I вмикає його, O вимикає. KL1 і KL2 показують напрямок електричного ходу, KL3 — наявність оперативного живлення при ввімкненому QF-M. Позначення X1:1…12 навчальні. Роз’єм X1 у відсіку візка доступний у контрольному положенні за відчинених середніх дверей.</p>
+<p>SF-VT (ABB S203-C2) відключає A630, B630 і C630 вторинних вимірювальних кіл своєї секції. N630 залишається приєднаною. За справного блок-контакту з’являється SECONDARY_OFF. На знеструмленому приводі VD4/P із розрядженою пружиною натисніть важіль зведення перед наступною командою I.</p>
+<p>Для дій із шинним ТН звіряйте підписи первинного приводу та заземлювача відповідної секції. Фасади цих комірок показано на <a href="#fig-11">рис. 11</a>.</p>
+<figure class="figure" id="fig-11" data-image="img/11-kru-vt-drives-enhanced.webp">
+<a href="img/11-kru-vt-drives-enhanced.webp" target="_blank" rel="noopener"><img width="1280" height="900" src="img/11-kru-vt-drives-enhanced.webp" alt="Фасади комірок СВ і СР з табличками ТН I і ТН II на нижніх дверях." loading="lazy" decoding="async"></a>
+<figcaption>Рис. 11. Нижні відсіки шинних ТН у комірках СВ і СР. Перед роботою звірте табличку ТН I або ТН II.</figcaption></figure>
+<p>Від ТМГ до РП‑0,4 кВ простежте три фазні смуги та смугу N від X0. На шпильках видно гнучкі компенсатори. У режимі «Прозорі шафи» можна оглянути опори, коліно й болтові стики під кожухом у залі РУ. Кожух у трансформаторній камері залишається закритим.</p>
+<h4 id="mtz-rack">Ввідні й секційний MasterPacT MTZ1</h4>
+<p>Положення самого вимикача (I або O) і положення блока в шасі перевіряйте окремо. Натисніть привід викочування, щоб вибрати положення шасі. Перед переміщенням дочекайтеся підтвердженого розімкнення вимикача. Синя кнопка RESET скидає спрацювання MTZ після усунення причини. Команду замикання подають окремо.</p>
+<p>Електричні кнопки I та O на верхніх дверях працюють у CE та CT за наявності оперативного живлення. У CD вони заблоковані. Для місцевих електричних команд секційного QF-S04 переведіть SA1 АВР 0,4 кВ у «РУЧН.».</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Положення</th><th scope="col">Індикатор</th><th scope="col">Що показує модель</th></tr></thead><tbody>
+<tr><td>Робоче</td><td>CE</td><td>Силові контакти викочуваного блока приєднані до шасі.</td></tr>
+<tr><td>Тестове</td><td>CT</td><td>Блок викочений до тестового положення. Силове приєднання розірване.</td></tr>
+<tr><td>Від’єднане</td><td>CD</td><td>Блок у від’єднаному положенні. Силове приєднання розірване.</td></tr>
+</tbody></table></div>
+<div class="callout condition"><strong>Умова безпеки в симуляторі</strong><p>Доступ і перемикання залежать від ізоляції ділянки, положень апаратів, заземлень, дверей, місцевої заборони та чинних перевірок. Точну причину відмови показує програма для поточного стану.</p></div>
+<p>Приклад роботи з коміркою показано на <a href="#fig-12">рис. 12</a>.</p>
+<figure class="figure" id="fig-12" data-image="img/12-kru-checklist-enhanced.webp"><a href="img/12-kru-checklist-enhanced.webp" target="_blank" rel="noopener"><img width="1280" height="900" src="img/12-kru-checklist-enhanced.webp" alt="Місцевий чекліст візка Т1. Вгорі — вкладки виведення та повернення." loading="lazy"></a><figcaption>Рис. 12. Місцевий чекліст візка Т1. Вгорі — вкладки виведення та повернення.</figcaption></figure>
+
+<h3 id="ars-service">3.5. Комутація ПВР і заміна NH</h3>
+<h4>Звичайна комутація</h4>
+<ol>
+<li>Відчиніть силові двері ЩО-90-Л1 або ЩО-90-Л2. Знайдіть фідер за номером. Синя ручка розташована над віконцем L1. Якщо її затуляє перемичка, присядьте клавішею <kbd>Z</kbd>.</li>
+<li>Наведіть приціл на ручку й натисніть ЛКМ або <kbd>F</kbd>. Вона керує всіма трьома полюсами. Звірте положення апарата та покази лінії на пульті чи оперативній схемі.</li>
+<li>Якщо команда відхилена через струм, розгорніть цей фідер у блоці пульта «Заміна вставок NH і повернення навантаження». Після підтвердження відповідального натисніть <strong>«Підтвердити зняття навантаження»</strong>, а тоді повторіть потрібну дію.</li>
+</ol>
+<p>Поріг симулятора для звичайної комутації — <strong>50 А</strong>. Перед відкриттям він перевіряє найбільший фактичний фазний струм. Перед замиканням із підключеним споживачем перевіряє очікуваний струм після подачі напруги. За аварії повідомлення підкаже, чи потрібне знеструмлення з боку живлення, оскільки струм пошкодження може зберігатися після від’єднання споживача.</p>
+<figure class="figure" id="fig-13" data-image="img/13-ars-f6-enhanced.webp"><a href="img/13-ars-f6-enhanced.webp" target="_blank" rel="noopener"><img width="1280" height="900" src="img/13-ars-f6-enhanced.webp" alt="Відкритий силовий відсік ЩО‑90‑Л2. Видно п’ять триполюсних ПВР із синіми верхніми ручками." loading="lazy"></a><figcaption>Рис. 13. Відкритий силовий відсік ЩО‑90‑Л2. У ряду F6–F10 кожен ПВР має спільну синю ручку над трьома полюсами.</figcaption></figure>
+<h4>Заміна вставки NH</h4>
+<ol>
+<li>На пульті виберіть потрібний фідер і підтвердьте зняття навантаження після повідомлення від відповідального.</li>
+<li>Відкрийте ПВР синьою ручкою. Дочекайтеся, доки касета висунеться й зафіксується. Звірте розрив усіх трьох полюсів і виконайте на пульті <strong>«Підтвердити розрив і відсутність напруги»</strong>. Для цього кроку одного показу 0 А недостатньо.</li>
+<li>Натисніть перегорілу вставку потрібної фази у 3D. Команда заміни з пульта відновлює всі перегорілі вставки цієї лінії за тими самими умовами. Клік по справній вставці дає підказку, як закрити ПВР.</li>
+<li>Після заміни замкніть ПВР тією самою ручкою. На пульті натисніть <strong>«Повернути навантаження»</strong> і перевірте фазні струми. Для ліній із двигунами модель показує короткий пусковий кидок.</li>
+</ol>
+<figure class="figure" id="fig-14" data-image="img/14-f6-dispatcher-enhanced.webp"><a href="img/14-f6-dispatcher-enhanced.webp" target="_blank" rel="noopener"><img width="1280" height="900" src="img/14-f6-dispatcher-enhanced.webp" alt="Розгорнутий рядок F6 на пульті. Тут підтверджують зняття навантаження, розрив і відсутність напруги та окремо повертають навантаження." loading="lazy"></a><figcaption>Рис. 14. Розгорнутий рядок F6 на пульті. Тут підтверджують зняття навантаження, розрив і відсутність напруги та окремо повертають навантаження.</figcaption></figure>
+<p><strong>Приклад F6.</strong> Після замикання ПВР на лінію подано напругу. Струм лишається близьким до нуля, поки від’єднаний споживач. Після команди «Повернути навантаження» і затухання пускового кидка на оперативній схемі може бути близько 208 А, залежно від стану моделі. На пульті також доступні покази окремих фаз.</p>
+<p>За замкненого ПВР після перегоряння однієї NH інші фази можуть і далі нести струм. Активна аварія блокує заміну. Підтвердження зняття навантаження скидається після замикання або нової аварії.</p>
+<h3>3.6. Довідка, теорія та вузол ТН</h3>
+<p>Натисніть <strong>«Довідка»</strong> у верхній панелі. Посилання <strong>«Інструкція користувача»</strong> відкриває цей посібник в окремій вкладці. Кнопка <strong>«Теорія підстанції»</strong> відкриває вікно в симуляторі. Доступні вкладки «Огляд», «Схема», «АВР і захист», «Облік», «Розрахунки», «Ізометрія», «Практикум» і «Джерела». В ізометрії можна змінювати вид компонування. Це довідкові матеріали, окремі від навчального плеєра.</p>
+<p>Вузол шинного трансформатора напруги відкривається кнопкою <strong>BA-B1</strong> або <strong>BA-B2</strong> у блоці <strong>«Трансформатори напруги · керування й навчання»</strong> пульта диспетчера, а також натисканням відповідного позначення в оперативному поданні схеми. Панель показує первинну, виміряну та вторинну напругу, стан фаз, вставок і контролю кіл ТН. Написи <strong>BA-B1</strong> і <strong>BA-B2</strong> відповідають секціям I і II. На кресленні у форматі ГОСТ ці трансформатори позначені <strong>TV-B1</strong> і <strong>TV-B2</strong>. Тут доступні реалізовані дії з первинним роз’єднувачем, вторинним автоматом, перевіркою, заземленням і вставками. Причина відхилення команди відображається в панелі. Первинним роз’єднувачем і заземлювачем ТН також можна керувати відповідними правими приводами на фасаді СВ або СР. Інші дії з вузлом залишаються доступними в панелі ТН. Навчальні сценарії цього вузла описано в <a href="#vt-training">пункті 4.5</a>.</p>
+<a class="back" href="#toc">↑ До змісту</a></section>
+
+<section class="chapter" id="learning"><span class="chapter-num">Розділ 04</span><h2>Навчання</h2>
+<h3>4.1. Панель і початок процедури</h3>
+<p>Натисніть <strong>«Навчання»</strong> в нижній панелі. На вкладці <strong>«Процедури»</strong> можна розгорнути описи п’яти основних процедур; вкладка <strong>«Завдання»</strong> містить завдання для огляду й самоперевірки. П’ять основних процедур мають 18 варіантів за приєднаннями. Ще шість варіантів доступні в <a href="#vt-training">навчанні шинних трансформаторів напруги</a>.</p>
+<ol><li>Виберіть потрібний вид процедури й натисніть <strong>«Пройти процедуру»</strong>.</li><li>Прочитайте призначення у заголовку плеєра. <strong>Конкретний об’єкт призначає програма автоматично</strong>: це може бути Т1/Т2, відповідний ввід або одна з десяти відхідних ліній.</li><li>Прочитайте текст поточного кроку та перевірте назву приєднання.</li><li>Виконуйте дії або відповідайте на питання за типом кроку.</li></ol>
+<p>Для нового проходження програма готує схему сценарію та залишає вас на поточному місці. Щоб перейти до потрібного обладнання, скористайтеся кнопкою поточного кроку. За наявності збереженого проходження кнопка змінюється на <strong>«Продовжити процедуру»</strong>. Початок іншої процедури або запуск заново потребує врахування попередження про заміну поточного проходження.</p>
+<p>Панель вибору процедури показано на <a href="#fig-15">рис. 15</a>.</p>
+<figure class="figure" id="fig-15" data-image="img/15-learning-panel-enhanced.webp">
+<a href="img/15-learning-panel-enhanced.webp" target="_blank" rel="noopener"><img width="1280" height="900" src="img/15-learning-panel-enhanced.webp" alt="Панель вибору навчальної процедури на тлі комірок КРУ 10 кВ." loading="lazy" decoding="async"></a>
+<figcaption>Рис. 15. Вибір навчальної процедури в панелі «Навчання».</figcaption></figure>
+
+<h3>4.2. Як працювати з кроком</h3>
+<div class="table-wrap"><table><thead><tr><th>Тип кроку</th><th>Дія користувача</th><th>Ознака виконання</th></tr></thead><tbody>
+<tr><td>Питання</td><td>Оберіть відповідь у кожному питанні й натисніть «Перевірити відповіді».</td><td>Плеєр підтверджує результат. За помилки прочитайте пояснення й виправте вибір.</td></tr>
+<tr><td>Дія з обладнанням</td><td>Скористайтеся «До шафи» та підказкою, виконайте потрібну операцію на призначеному апараті.</td><td>Модель підтвердила потрібне положення або стан.</td></tr>
+<tr><td>Навчальна відмітка</td><td>Прочитайте умову, підійдіть до призначеної комірки КРУ, дочекайтеся завершення переходу й натисніть кнопку підтвердження у плеєрі.</td><td>Плеєр прийняв відмітку та підтвердив виконання умов моделі.</td></tr>
+<tr><td>Дія на пульті</td><td>Відкрийте пульт кнопкою поточного кроку. Плеєр підсвічує потрібну команду, зокрема підтвердження або повернення навантаження фідера.</td><td>Потрібний стан підтверджено в моделі.</td></tr>
+<tr><td>Очікування</td><td>Спостерігайте за індикацією або схемою, доки відпрацює автоматика.</td><td>Плеєр підтвердить задані положення контактів або відновлення живлення.</td></tr>
+<tr><td>Перевірка приладом</td><td>Натисніть «До шафи · Прилади», підготуйте ORION і перевірте потрібні фази індикатора призначеної ділянки.</td><td>З’явилося «Крок процедури підтверджено» або відповідне підтвердження плеєра.</td></tr>
+</tbody></table></div>
+<p>Після прийняття кроку натисніть <strong>«Наступний крок»</strong>. Якщо перехід не дозволено, прочитайте повідомлення плеєра. Для дій із приводом дочекайтеся фактичного підтвердження; для вимірювання недостатньо лише вставити наконечник.</p>
+<p>Перемикайте <strong>«Фрагмент»</strong> і <strong>«Уся схема»</strong>, щоб оглянути поточну ділянку або її зв’язки з підстанцією. На кроці з CPI plus або CPI plus/R підсвічується ділянка, де потрібно перевірити напругу. На теоретичних кроках у картці можуть бути дані ARS та вставки, шини N і PE або окремі вторинні кола трансформаторів струму й напруги.</p>
+
+<p>Елементи навчального кроку показано на <a href="#fig-16">рис. 16</a>.</p>
+<figure class="figure" id="fig-16" data-image="img/09-learning-step.webp">
+<a href="img/09-learning-step.webp" target="_blank" rel="noopener"><img src="img/09-learning-step.webp" alt="Відкрита процедура з поточним завданням і схемою." width="1280" height="1000" loading="lazy" decoding="async"></a>
+<figcaption>Рис. 16. Читання поточного завдання та підтвердження його виконання.</figcaption></figure>
+
+<h3>4.3. Повернення, продовження та завершення</h3>
+<ul><li><strong>«Попередній крок»</strong> відновлює збережений стан попереднього кроку. Це не лише перегортання тексту; пов’язані дії доведеться виконати повторно.</li><li><strong>Згортання плеєра</strong> звільняє екран і зберігає поточне проходження. Поверніться через доступну кнопку навчання.</li><li><strong>Після перезавантаження</strong> можна продовжити збережену процедуру, якщо браузер зберіг її дані. З’єднання ORION та незавершені вимірювання не відновлюються; потрібний крок може вимагати повторної перевірки.</li><li><strong>«Завершити тест»</strong> означає дострокове припинення. Програма попереджає про втрату поточного проходження. Для продовження оберіть «Продовжити тест» у діалозі.</li><li><strong>«Пройти ще раз»</strong> або <strong>«Заново»</strong> запускає нове проходження; призначений об’єкт може змінитися.</li></ul>
+<p>Якщо під час процедури змінився стан обладнання, після її завершення або припинення на панелі <strong>«Навчання»</strong> з’являється блок <strong>«Режим роботи після навчання»</strong>. У ньому можна <strong>повернути обладнання до стану перед навчанням</strong>, <strong>повернути нормальний режим</strong> або <strong>залишити поточний режим</strong>. Після успішного проходження поверніться до панелі «Навчання», щоб зробити цей вибір.</p>
+<p class="small">Збереження проходження залежить від сховища браузера. Інший браузер, інший пристрій або очищення даних не гарантують наявності попередньої процедури. Якщо програма повідомляє про неможливість збереження, врахуйте це до закриття сторінки.</p>
+
+<h3 id="procedures">4.4. Основні процедури</h3>
+<p>Звірте призначене приєднання в заголовку плеєра. Нижче наведено орієнтири для кожного сценарію. Повну черговість операцій показує поточний крок.</p>
+<div class="procedure"><h4>Підготовка трансформатора до ремонту</h4>
+<p><strong>Призначення.</strong> Т1 або Т2.</p>
+<p><strong>Дії.</strong> Переведіть АВР 10 кВ у ручний режим і вимкніть відповідний QF-LV. Дочекайтеся замикання QF-S04 і живлення секції від справного трансформатора. Потім переведіть АВР 0,4 кВ у ручний режим і вимкніть QF-T. Переведіть VD4/P у контрольне положення, від’єднайте MTZ і виконайте місцеву заборону та підтвердження розриву в КРУ.</p>
+<p><strong>Підтвердження.</strong> Плеєр приймає результати трьох фаз через CPI plus та ORION 3.1. Далі перевіряє заземлення, відкриття нижніх дверей і завершальні відповіді про допуск.</p></div>
+<div class="procedure"><h4>Підготовка ввідної кабельної лінії 10 кВ до ремонту</h4>
+<p><strong>Призначення.</strong> В1 або В2.</p>
+<p><strong>Дії.</strong> Переведіть АВР у задані режими. На призначеному вводі вимкніть QF-IN, переведіть секцію на резерв через QF-S10, а тоді вимкніть зовнішнє джерело вводу на пульті. Під час переведення буде короткочасна перерва живлення. У КРУ переведіть візок у контрольне положення, виконайте місцеву заборону й підтвердьте розрив.</p>
+<p><strong>Підтвердження.</strong> Плеєр перевіряє фактичне живлення від резерву, результати трьох фаз кабельного вводу через CPI plus/R і ORION 3.1, а наприкінці — замкнене положення кабельного заземлювача.</p></div>
+<div class="procedure"><h4>Підготовка відхідної лінії 0,4 кВ до ремонту</h4>
+<p><strong>Призначення.</strong> Фідер F1–F10 із перегорілою вставкою L1.</p>
+<p><strong>Дії.</strong> На пульті підтвердьте зняття навантаження, у 3D відкрийте ПВР. Після запитань підтвердьте розрив і відсутність напруги, замініть L1 у 3D та замкніть ПВР. На пульті поверніть навантаження. Докладніше в <a href="#ars-service">пункті 3.5</a>.</p>
+<p><strong>Підтвердження.</strong> Плеєр перевіряє розімкнення й замикання ПВР, заміну призначеної вставки та окреме повернення навантаження.</p></div>
+<div class="procedure"><h4>Підготовка вторинних кіл РЗА до перевірки</h4>
+<p><strong>Призначення.</strong> Релейний відсік В1 або В2.</p>
+<p><strong>Дії.</strong> Виведіть АВР, вимкніть зазначені в плеєрі апарати та переведіть SA1 потрібного вводу в «МІСЦ.». У релейному відсіку вимкніть живлення P3U30 через SF-RZ. Роботу з колами ТТ і ТН відпрацьовують у запитаннях.</p>
+<p><strong>Підтвердження.</strong> Наприкінці плеєр перевіряє відновлення живлення P3U30, зачинені релейні двері та заключні відповіді.</p></div>
+<div class="procedure"><h4>Завершення ремонту та введення приєднання в роботу</h4>
+<p><strong>Призначення.</strong> Т1 або Т2 в окремому ремонтному стані.</p>
+<p><strong>Дії.</strong> Зачиніть кабельний відсік, зніміть заземлення й місцеву заборону. Поверніть VD4/P та ввідний MTZ у робочі положення, увімкніть QF-T. Перед увімкненням QF-LV натисніть червону кнопку O на самому MTZ1 секційного QF-S04, на яку вказує плеєр. Цей крок потрібен і тоді, коли QF-S04 уже розімкнений.</p>
+<p><strong>Підтвердження.</strong> Секція живиться від свого трансформатора, режими обох АВР відновлено. Плеєр також перевіряє завершальні відповіді.</p></div>
+<h4>Вкладка «Завдання»</h4><p>Містить завдання простежити шлях електроенергії, розрізнити ТТ і ТН, порівняти вимірювання та облік, відрізнити РЗА/АВР/оперативне живлення й розпізнати N, PE та апарати заземлення. Це матеріали для самоперевірки, окремі від п’яти процедур. Використовуйте наведені орієнтири й оглядайте відповідне обладнання.</p>
+
+<h3 id="vt-training">4.5. Окреме навчання для шинного ТН</h3>
+<p>Відкрийте <strong>BA-B1</strong> або <strong>BA-B2</strong> на пульті чи через відповідне позначення в оперативній схемі. У блоці <strong>«Навчання: шинний ТН»</strong> виберіть сценарій. Кожен із трьох сценаріїв доступний на обох секціях.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Сценарій</th><th scope="col">Вихідний стан і дії</th><th scope="col">Що підтверджує завершення</th></tr></thead><tbody>
+<tr><td>Контроль кіл ТН</td><td>Імітуйте перегоряння вставки L1. Огляньте виділену вставку, фазні напруги й причину сигналу VTS.</td><td>Плеєр підтверджує блокування АВР зі збереженим живленням шин. Для огляду натисніть «Перевірено · далі».</td></tr>
+<tr><td>Заміна вставок ТН</td><td>Сценарій починається з перегорілої вставки L1. У панелі відпрацьовуються ізоляція первинного й вторинного кіл, перевірка, заземлення та заміна. На фрагменті встановлений заземлювач QC і сервісне заземлення обох боків вставок показано окремо.</td><td>Вимірювання відновилося, сигнал VTS зник і АВР знову ввімкнений.</td></tr>
+<tr><td>Хибний пуск АВР: відмова контролю</td><td>Контроль VTS, контроль струму й зіставлення напруг виведено сценарієм. Розімкнення роз’єднувача ТН за ввімкненого АВР запускає відключення справного вводу й замикання секційного вимикача.</td><td>Порівняйте первинну та виміряну напругу й виберіть правильну причину. Первинне коло було під напругою, а автоматика втратила вимірювання.</td></tr>
+</tbody></table></div>
+<p>Для операції натисніть <strong>«Виконати крок»</strong> або, якщо вона доступна, кнопку апарата. На кроці огляду натисніть <strong>«Перевірено · далі»</strong>. Якщо показано варіанти відповіді, виберіть один із них. Під час очікування плеєр автоматично переходить далі після підтвердження стану моделлю.</p>
+<p>Після виконання або для дострокового виходу натисніть <strong>«Завершити навчання й відновити попередній стан»</strong>. Закриття панелі під час цього навчання також завершує його з відновленням стану. Перед запуском завершіть активну основну процедуру.</p>
+<a class="back" href="#toc">↑ До змісту</a></section>
+
+<section class="chapter" id="instruments"><span class="chapter-num">Розділ 05</span><h2>Прилади</h2>
+<p>У меню <strong>«Прилади»</strong> нижньої панелі вибирається переносний ORION 3.1. На В1 і В2 встановлено KUVAG CPI plus/R. На трансформаторних і секційних комірках встановлено CPI plus. Лічильники, аналізатори, термінали й інші індикатори доступні безпосередньо на обладнанні.</p>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Перевірка</th><th scope="col">Що вона підтверджує в симуляторі</th></tr></thead><tbody>
+<tr><td>Перевірка дисплея CPI</td><td>На екрані індикатора з’являються тестові символи фаз.</td></tr>
+<tr><td>Самотест ORION</td><td>Прилад пройшов власний тест у тестових гніздах. Перед заміром вийміть із них наконечники.</td></tr>
+<tr><td>Перевірка трьох фаз у плеєрі</td><td>Зараховано результати L1, L2 і L3 з призначеної ділянки. Лічильник досяг 3/3, плеєр підтвердив крок.</td></tr>
+</tbody></table></div>
+
+<h3 id="wega">5.1. KUVAG CPI plus і CPI plus/R</h3>
+<p>Натисніть індикатор на фасаді КРУ, щоб відкрити його картку. У заголовку перевірте комірку, а в таблиці нижче — ділянку, до якої належать покази. Коли картка збільшена, рух призупиняється. Щоб підійти ближче, закрийте її кнопкою <strong>×</strong> і відкрийте знову з потрібного місця.</p>
+<div class="table-wrap"><table><thead><tr><th>Комірка</th><th>Індикатор</th><th>Контрольована ділянка</th></tr></thead><tbody>
+<tr><td>В1 / В2</td><td>CPI plus/R</td><td>Ввідний кабель.</td></tr>
+<tr><td>Т1 / Т2</td><td>CPI plus</td><td>Кабель трансформаторного приєднання.</td></tr>
+<tr><td>СВ / СР</td><td>CPI plus</td><td>Шини відповідно секції I або II 10 кВ.</td></tr>
+</tbody></table></div>
+<p>На дисплеї символ блискавки біля фази відповідає індикації робочої напруги. Додаткова крапка відображає підтвердження вимірювального інтерфейсу в моделі. Відсутність символів сама по собі не підтверджує справність датчика або відсутність напруги на робочій ділянці.</p>
+<p>Щоб дістатися до гнізд, натисніть <strong>«Відкрити / закрити кришку»</strong>. Перед закриттям від’єднайте від цього індикатора обидва наконечники.</p>
+<p>На <a href="#fig-17">рис. 17</a> показано картку індикатора CPI plus/R вводу В1. Позначення L1–L3 розташовані під дисплеєм. Кнопка «Відкрити / закрити кришку» розташована одразу під карткою приладу.</p>
+<figure class="figure" id="fig-17" data-image="img/10-cpi-plus-r.webp">
+<a href="img/10-cpi-plus-r.webp" target="_blank" rel="noopener"><img src="img/10-cpi-plus-r.webp" alt="Картка KUVAG CPI plus/R вводу В1 на тлі комірок КРУ. Видно позначення фаз L1–L3 і кнопку відкривання кришки." width="1280" height="900" loading="lazy" decoding="async"></a>
+<figcaption>Рис. 17. CPI plus/R вводу В1. На картці видно дисплей фаз і кнопку керування кришкою вимірювальних гнізд.</figcaption></figure>
+
+<figure class="figure" id="fig-18" data-image="img/18-cpi-orion-enhanced.webp"><a href="img/18-cpi-orion-enhanced.webp" target="_blank" rel="noopener"><img width="1280" height="900" src="img/18-cpi-orion-enhanced.webp" alt="Картки KUVAG CPI plus/R та ORION 3.1 біля вводу В1." loading="lazy"></a><figcaption>Рис. 18. Картки KUVAG CPI plus/R та ORION 3.1 біля вводу В1.</figcaption></figure>
+<h3 id="orion">5.2. ORION 3.1 — підготовка</h3>
+<ol><li>Натисніть <strong>«Прилади» → «ORION 3.1»</strong>. У відповідному навчальному кроці можна скористатися кнопкою <strong>«До шафи · Прилади»</strong>.</li><li>Натисніть <strong>«Під’єднати для самотесту»</strong>.</li><li>Натисніть <strong>«Увімкнути / вимкнути»</strong> та дочекайтеся повідомлення <strong>«Самотест пройдено»</strong>.</li><li>Натисніть <strong>«Вийняти з тестових гнізд»</strong>. </li></ol>
+<p>Якщо успішний самотест уже виконано й ORION увімкнений, повторно натискати <strong>«Увімкнути / вимкнути»</strong> не потрібно: це вимкне прилад. Якщо наконечники ще у власних тестових гніздах, натисніть лише <strong>«Вийняти з тестових гнізд»</strong> й переходьте до вимірювання.</p>
+<p>Якщо повідомлено про невдалий самотест, не переходьте до вимірювань. Прочитайте повідомлення приладу та перевірте, чи не задано його несправність. Вбудована інструкція відкривається кнопкою <strong>«Інструкція»</strong> на панелі ORION.</p>
+<p>На вузькому екрані панель може згорнутися після самотесту й виймання наконечників. Натисніть на CPI plus або CPI plus/R потрібної комірки. Результат ORION залишається в компактному рядку.</p>
+<p>Підготовку ORION до вимірювань показано на <a href="#fig-19">рис. 19</a>.</p>
+<figure class="figure" id="fig-19" data-image="img/19-orion-self-test-enhanced.webp">
+<a href="img/19-orion-self-test-enhanced.webp" target="_blank" rel="noopener"><img width="1280" height="900" src="img/19-orion-self-test-enhanced.webp" alt="ORION 3.1 після успішного самотесту." loading="lazy" decoding="async"></a>
+<figcaption>Рис. 19. Підготовка ORION 3.1 до вимірювань.</figcaption></figure>
+
+<h3>5.3. Перевірка індикації напруги у фазах</h3>
+<div class="callout condition"><strong>Перед підключенням</strong><p>Вимкніть вільний політ і напівпрозорі стіни. Підійдіть до індикатора, відкрийте кришку й підготуйте ORION. Довжина кожного проводу — 1,5 м.</p></div>
+<ol><li>Оберіть <strong>«Обрати A»</strong> на панелі ORION.</li><li>Підійдіть до потрібної комірки й натисніть її індикатор. Звірте заголовок із завданням.</li><li>Відкрийте кришку.</li><li>Натисніть гніздо <strong>L1</strong>. Після прийнятого підключення з’явиться наконечник A.</li><li>Прочитайте результат, назву комірки та фазу на панелі ORION або в компактному рядку.</li><li>У тій самій панелі натисніть <strong>L2</strong>, прочитайте результат, потім повторіть для <strong>L3</strong>. Канал A переноситься між гніздами; окремо від’єднувати його перед кожною фазою не потрібно.</li></ol>
+<p>З’єднання із земляним контактом виконується разом із вимірювальним наконечником. Окремо натискати символ землі не потрібно. За відхиленої команди штекер не з’являється: прочитайте причину й виправте умови.</p>
+<div class="table-wrap"><table><thead><tr><th>Повідомлення</th><th>Як читати</th></tr></thead><tbody>
+<tr><td>Напруга наявна</td><td>На підключеній фазі індикується робоча напруга.</td></tr>
+<tr><td>Робоча напруга не індикується</td><td>Результат стосується підключеної фази. У навчанні перевірте, чи плеєр її зарахував.</td></tr>
+<tr><td>Напруга наявна · інтерфейс не підтверджений</td><td>Результат не слід трактувати як успішну перевірку відсутності напруги.</td></tr>
+<tr><td>Немає підключення</td><td>Перевірте канал, гніздо та досяжність проводу.</td></tr>
+</tbody></table></div>
+<p>У навчанні звірте лічильник <strong>1/3 → 2/3 → 3/3</strong> та дочекайтеся повідомлення «Крок процедури підтверджено». Якщо фаза не зарахована, перевірте номер комірки й результат на ORION. За наявності напруги або непридатного сигналу плеєр очікує повторного вимірювання.</p>
+<p>Приклад підключення й читання результату показано на <a href="#fig-20">рис. 20</a>.</p>
+<figure class="figure" id="fig-20" data-image="img/20-orion-cpi-measurement-enhanced.webp">
+<a href="img/20-orion-cpi-measurement-enhanced.webp" target="_blank" rel="noopener"><img width="1280" height="900" src="img/20-orion-cpi-measurement-enhanced.webp" alt="Картки ORION 3.1 і CPI plus комірки Т1. Канал A підключено до гнізда L1." loading="lazy" decoding="async"></a>
+<figcaption>Рис. 20. Канал A підключено до L1 індикатора CPI plus комірки Т1. ORION показує результат для цієї фази.</figcaption></figure>
+
+<h3>5.4. Два канали та порівняння фаз</h3>
+<p>У вільній роботі для двоканального порівняння підготуйте прилад, оберіть канал A та підключіть першу точку. Потім оберіть B і підключіть другу доступну точку. Обидві точки мають залишатися в межах досяжності відповідних проводів; гніздо, зайняте іншим наконечником, не приймає другий. Під час навчальної процедури діють обмеження її поточного кроку.</p>
+<p>ORION показує результат поточної пари: <strong>«збіг фаз»</strong>, <strong>«фази не збігаються»</strong>, <strong>«граничний кут»</strong> або неможливість фазування за поточними сигналами. Для інших пар змінюйте вибраний канал і його точку підключення.</p>
+<p>Поза активною навчальною процедурою доступний блок <strong>«Пояснення · дані моделі»</strong>. Числовий кут у цьому блоці розраховує симулятор. Після зміни схеми або живлення виконайте нове порівняння. Порядок комутацій задає процедура.</p>
+
+<h3>5.5. Згортання, відключення та відновлення</h3>
+<div class="table-wrap"><table><thead><tr><th>Дія</th><th>Результат</th></tr></thead><tbody>
+<tr><td>Закрити картку CPI кнопкою ×</td><td>Картка згортається, а канали ORION залишаються підключеними.</td></tr>
+<tr><td>Згорнути ORION</td><td>Панелі ховаються, з’єднання залишаються. Натисніть компактний ярлик ORION, щоб знову розгорнути панель.</td></tr>
+<tr><td>Від’єднати A / B</td><td>Від’єднується обраний канал.</td></tr>
+<tr><td>Відключити</td><td>Наконечники від’єднуються, панель ховається, незавершений набір вимірювань скидається.</td></tr>
+<tr><td>Відійти за досяжність проводу</td><td>Відповідний канал від’єднується автоматично; з’являється повідомлення.</td></tr>
+<tr><td>Близько двох хвилин без зміни стану підключень або індикації каналів</td><td>ORION автоматично вимикається. Для продовження знову виконайте самотест; незавершений набір перевірок потрібно повторити.</td></tr>
+<tr><td>Відновити навчальну процедуру</td><td>Фізичні підключення й незавершений набір перевірок скидаються; дотримуйтеся повідомлення про повторне вимірювання.</td></tr>
+</tbody></table></div>
+<p>Прийнятий результат зберігається після від’єднання ORION. Після зміни живлення, фазових параметрів або стану вимірювального кола плеєр може попросити повторити перевірку. Після вимірювання орієнтуйтеся на підтвердження плеєра. Якщо потрібно закрити кришку CPI, спочатку натисніть <strong>«Від’єднати A»</strong> і <strong>«Від’єднати B»</strong>, потім закрийте кришку. Завершіть роботу кнопкою <strong>«Відключити»</strong> та перейдіть до наступного кроку в плеєрі.</p>
+<p>На широкому екрані панелі приладів можна пересувати за заголовки в доступній області. На вузькому екрані перемикайте картки й прокручуйте їхній вміст. Зміна розміру вікна перераховує розміщення.</p>
+
+<h3 id="other-instruments">5.6. Інші прилади та індикатори — коротко</h3>
+<p>Основні можливості приладів у симуляторі:</p>
+<div class="table-wrap"><table><thead><tr><th>Прилад / пристрій</th><th>Що доступно у REM</th></tr></thead><tbody>
+<tr><td><strong>PowerLogic PM5110</strong></td><td>На фасадах відповідних приєднань показує електричні величини моделі. Доступні сторінки показників, які перемикаються клавішами під дисплеєм.</td></tr>
+<tr><td><strong>GAMA 300</strong></td><td>Відображає код регістру, значення енергії A±/R± та індикатори. Натискання органу прокручування змінює регістр; імпульсна індикація пов’язана з обліком енергії.</td></tr>
+<tr><td><strong>Easergy P3U30</strong></td><td>На В1, В2, Т1 і Т2 показує вимірювання, стани захисту та оперативного живлення. Використовуйте навігаційні клавіші на відповідному фасаді.</td></tr>
+<tr><td><strong>РЕЛСіС РЗЛ-05.А11</strong></td><td>У шафі СВ показує стан АВР 10 кВ, дозволи, блокування й сигнали секційного вимикача QF-S10.</td></tr>
+<tr><td><strong>Zelio Logic</strong></td><td>Відображає навчальну програму АВР 0,4 кВ. Доступні реалізовані сторінки й кнопки; перемикач режиму біля нього задає «АВТО / РУЧНИЙ».</td></tr>
+<tr><td><strong>MasterPacT MTZ1</strong></td><td>Доступні кнопки I/O, індикація положення й готовності приводу та заряджання. Положення «Робоче», «Тестове» і «Від’єднане» доступні на обох вводах і секційному QF-S04. Перед переміщенням модель перевіряє підтверджене розімкнення.</td></tr>
+<tr><td><strong>Інші індикатори</strong></td><td>Аналогові прилади, температура, показники та сигналізація оперативного живлення відображають стан моделі. Для доступного елемента наведення або натискання показує передбачену інформацію.</td></tr>
+</tbody></table></div>
+<a class="back" href="#toc">↑ До змісту</a></section>
+
+<section class="chapter" id="help"><span class="chapter-num">Розділ 06</span><h2>Типові труднощі</h2>
+<div class="table-wrap"><table><thead><tr><th>Ситуація</th><th>Що перевірити або зробити</th></tr></thead><tbody>
+<tr><td>Не вдається натиснути панель: миша повертає огляд</td><td>Натисніть Esc. Якщо спочатку закрилося активне вікно, повторіть для виходу з огляду.</td></tr>
+<tr><td>Зникли кнопки та панелі</td><td>Натисніть H або екранну кнопку показу панелей.</td></tr>
+<tr><td>Клавіші не рухають користувача</td><td>Закрийте активний діалог або панель, вийдіть із поля введення й активуйте огляд сцени.</td></tr>
+<tr><td>Не видно мінікарти</td><td>Поверніться зі стану польоту або закрийте панель, що тимчасово приховує карту.</td></tr>
+<tr><td>Апарат не перемикається або двері не відчиняються</td><td>Прочитайте причину відмови, перевірте призначення апарата, режим керування й поточні умови доступу. Дочекайтеся завершення попередньої команди.</td></tr>
+<tr><td>Обладнання видно крізь дверцята, але воно не реагує</td><td>Для внутрішньої дії відкрийте потрібний відсік. Якщо дверцята заблоковано, прочитайте причину в підказці.</td></tr>
+<tr><td>Кнопка навчального підтвердження не приймає дію</td><td>Підійдіть до призначеної комірки КРУ, дочекайтеся завершення переходу та прочитайте повідомлення плеєра.</td></tr>
+<tr><td>Крок не завершується</td><td>Звірте тип кроку: питання, відмітка, дія або вимірювання. Виконайте потрібну дію саме на призначеному об’єкті та прочитайте повідомлення плеєра.</td></tr>
+<tr><td>Після «Попередній крок» змінився стан обладнання</td><td>Плеєр відновив збережений стан цього кроку. Виконайте потрібні дії повторно.</td></tr>
+<tr><td>ORION не підключається</td><td>Перевірте самотест, виймання наконечників із тестових гнізд, канал, кришку, вільне гніздо, звичайний режим, непрозорі стіни та відстань до індикатора. Для наближення закрийте картку кнопкою ×.</td></tr>
+<tr><td>ПВР не відкривається або не замикається</td><td>Звірте номер лінії та повідомлення про фактичний або очікуваний струм. Перейдіть до <a href="#ars-service">дій із ПВР</a>. За активної аварії виконайте підготовку за повідомленням симулятора.</td></tr>
+<tr><td>Після замикання ПВР струм лишився близьким до нуля</td><td>Якщо навантаження було зняте, скористайтеся кнопкою «Повернути навантаження» для цього фідера.</td></tr>
+<tr><td>Результат трьох фаз не зараховано</td><td>Перевірте комірку, усі три фази та придатність сигналів. За повідомленням моделі усуньте перешкоду й повторіть перевірку.</td></tr>
+<tr><td>Не вдається закрити кришку CPI</td><td>Від’єднайте від цього індикатора канали A і B, потім повторіть дію.</td></tr>
+<tr><td>ORION вимкнувся під час роботи</td><td>За тривалого незмінного стану каналів діє автоматичне вимкнення. Повторіть самотест і незавершені вимірювання.</td></tr>
+<tr><td>Штекер зник під час руху</td><td>Перевищено досяжність проводу. Підійдіть до фасаду й повторіть підключення.</td></tr>
+<tr><td>Після перезавантаження потрібно повторити вимірювання</td><td>Це передбачене відновлення приладового кроку. Знову підготуйте прилад і виконайте потрібні перевірки.</td></tr>
+<tr><td>Рух недостатньо плавний</td><td>Знизьте якість графіки, спробуйте гібридні матеріали, перевірте FPS. IBL можна залишити вимкненим.</td></tr>
+<tr><td>Не відкривається друк схеми</td><td>Дозвольте браузеру відкрити вікно друку для сторінки симулятора й повторіть команду.</td></tr>
+<tr><td>Креслення не збігається з положенням апаратів</td><td>На вкладці однолінійної схеми ввімкніть «Показати поточний режим роботи» або перейдіть до оперативного подання.</td></tr>
+</tbody></table></div>
+<a class="back" href="#toc">↑ До змісту</a></section>
+
+<section class="chapter" id="reference"><span class="chapter-num">Пам’ятка</span><h2>Позначення й основні дії</h2>
+<p><strong>Огляд:</strong> миша · <strong>рух:</strong> WASD / стрілки · <strong>дія:</strong> F / ліва кнопка · <strong>вільний курсор:</strong> Esc · <strong>політ:</strong> C · <strong>присідання:</strong> Z · <strong>пульт:</strong> J · <strong>панелі:</strong> H.</p>
+<h3 id="designations">Відповідності позначень креслення</h3>
+<p>У проєктному кресленні доступні позначення ДСТУ й ГОСТ. На фасаді й у навчанні орієнтуйтеся на напис конкретного апарата.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">ДСТУ</th><th scope="col">ГОСТ</th><th scope="col">Елемент</th></tr></thead><tbody>
+<tr><td>QB-C1 / QB-C2</td><td>QS-C1 / QS-C2</td><td>Лінійні роз’єднувачі В1 / В2</td></tr>
+<tr><td>QA-IN1 / QA-IN2</td><td>QF-IN1 / QF-IN2</td><td>Вакуумні вимикачі В1 / В2</td></tr>
+<tr><td>BC-IN1 / BC-IN2</td><td>TA-IN1 / TA-IN2</td><td>Трансформатори струму В1 / В2</td></tr>
+<tr><td>QB-B1 / QB-B2</td><td>QS-B1 / QS-B2</td><td>Шинні роз’єднувачі В1 / В2</td></tr>
+<tr><td>QC-C1 / QC-C2</td><td>QN-C1 / QN-C2</td><td>Кабельні заземлювачі В1 / В2</td></tr>
+<tr><td>QB-T1 / QB-T2</td><td>QS-T1 / QS-T2</td><td>Шинні роз’єднувачі Т1 / Т2</td></tr>
+<tr><td>QA-T1 / QA-T2</td><td>QF-T1 / QF-T2</td><td>Вакуумні вимикачі Т1 / Т2</td></tr>
+<tr><td>QC-T1 / QC-T2</td><td>QN-T1 / QN-T2</td><td>Заземлювачі трансформаторних приєднань</td></tr>
+<tr><td>TA1 / TA2</td><td>T1 / T2</td><td>Силові трансформатори</td></tr>
+<tr><td>QA-S10</td><td>QF-S10</td><td>Секційний вимикач 10 кВ</td></tr>
+<tr><td>QB-S10-1 / QB-S10-2</td><td>QS-S10-1 / QS-S10-2</td><td>Роз’єднувачі секційного зв’язку 10 кВ</td></tr>
+<tr><td>QC-B1 / QC-B2</td><td>QN-B1 / QN-B2</td><td>Заземлювачі збірних шин 10 кВ</td></tr>
+<tr><td>BA-B1 / BA-B2</td><td>TV-B1 / TV-B2</td><td>Трансформатори напруги секцій I / II</td></tr>
+<tr><td>QB-VT-B1 / QB-VT-B2</td><td>QS-TV-B1 / QS-TV-B2</td><td>Первинні роз’єднувачі шинних ТН на комірках СВ / СР</td></tr>
+<tr><td>QC-VT-B1 / QC-VT-B2</td><td>QN-TV-B1 / QN-TV-B2</td><td>Заземлювачі шинних ТН на комірках СВ / СР</td></tr>
+<tr><td>QA-LV1 / QA-LV2</td><td>QF-LV1 / QF-LV2</td><td>Ввідні MTZ РП‑0,4 кВ</td></tr>
+<tr><td>QA-S04</td><td>QF-S04</td><td>Секційний MTZ РП‑0,4 кВ</td></tr>
+<tr><td>QB-F1 / FC1</td><td>QS-F1 / FU1</td><td>Вимикач-роз’єднувач і плавка вставка F1. Решта ліній позначені за тим самим принципом.</td></tr>
+</tbody></table></div>
+<h3>Скорочення</h3>
+<p><strong>РП</strong> — розподільний пристрій; <strong>КРУ</strong> — комплектний розподільний пристрій; <strong>КСО</strong> — камера збірна однобічного обслуговування; <strong>ВВ</strong> — вакуумний вимикач; <strong>ПВР</strong> — запобіжник-вимикач-роз’єднувач; <strong>ТТ / ТН</strong> — трансформатор струму / напруги; <strong>РЗА</strong> — релейний захист та автоматика; <strong>АВР</strong> — автоматичне введення резерву; <strong>ШОТ</strong> — шафа оперативного струму; <strong>ШВП</strong> — шафа власних потреб; <strong>АСКОЕ</strong> — автоматизована система комерційного обліку електроенергії; <strong>VTS</strong> — контроль справності кіл напруги; <strong>LRM</strong> — вимірювальний інтерфейс індикатора напруги.</p>
+<a class="back" href="#toc">↑ До змісту</a></section>
+<footer class="footer">REM · Інструкція користувача · редакція 8 від 08.12.2026</footer>
+</main></div>
+<script>
+const contents = document.getElementById('toc');
+const narrow = matchMedia('(max-width: 768px)');
+const locations = [...contents.querySelectorAll('nav a')].map(link => ({
+  link, target: document.getElementById(link.hash.slice(1))
+}));
+if (narrow.matches) contents.open = false;
+contents.addEventListener('click', event => {
+  const link = event.target.closest('nav a');
+  if (!link || !narrow.matches || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const target = document.getElementById(link.hash.slice(1));
+  contents.open = false;
+  target.tabIndex = -1;
+  target.focus({preventScroll: true});
+});
+
+let trackingFrame = 0;
+function trackLocation() {
+  trackingFrame = 0;
+  const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 52;
+  let current = locations[0];
+  for (const location of locations) {
+    if (location.target.getBoundingClientRect().top > offset) break;
+    current = location;
+  }
+  for (const {link} of locations) {
+    if (link === current.link) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+function scheduleTracking() {
+  if (!trackingFrame) trackingFrame = requestAnimationFrame(trackLocation);
+}
+window.addEventListener('scroll', scheduleTracking, {passive: true});
+window.addEventListener('resize', scheduleTracking);
+contents.addEventListener('toggle', scheduleTracking);
+scheduleTracking();
+
+</script>
+</body></html>
