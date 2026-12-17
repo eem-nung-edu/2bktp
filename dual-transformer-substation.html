@@ -607,7 +607,7 @@ body:not(.dispatcherHidden):not(.uiHidden) #dispatcherPanel.dualPanel[data-layou
  #dispatcherPanel #dispatcherExpand{display:none}
  #dispatcherPanel #dispatcherTabs [role=tab]{min-height:42px;padding:0 10px}
 }
-#graphicsReport,#refreshGraphicsReport,#saveGraphicsReport,#copyGraphicsReport,#referenceTools{display:none!important}</style></head><body class="dispatcherHidden">
+#referenceTools{display:none!important}body:not(.devHost) #graphicsReport,body:not(.devHost) #refreshGraphicsReport,body:not(.devHost) #saveGraphicsReport,body:not(.devHost) #copyGraphicsReport{display:none!important}</style></head><body class="dispatcherHidden">
 <canvas id="world" aria-label="" data-i18n-aria-label="html.f0557a852"></canvas>
 <div id="miniMap" class="miniMap" hidden role="img" aria-label="" data-i18n-aria-label="html.e59df147c"><div class="miniMapDisk"><canvas id="miniMapBackground" width="512" height="512" aria-hidden="true"></canvas><div id="miniMapMarker"><svg id="miniMapHeading" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 1 L21 11 L15 8 L9 11 Z"/></svg><i class="miniMapBall"></i></div><span id="miniMapStatus" class="miniMapStatus" hidden></span></div></div>
 <div class="brand hideable"><div class="logo"><!--L10N:html.131863c23--></div><div><h1><!--L10N:html.6cf8e6e8c--><span style="color:#79dac4"><!--L10N:html.7c077df7f--></span></h1></div></div>
@@ -811,7 +811,7 @@ body:not(.dispatcherHidden):not(.uiHidden) #dispatcherPanel.dualPanel[data-layou
 </div><footer class="theoryFooter"><span><!--L10N:html.d81ae589e--></span><button id="exitTheoryBottom"><!--L10N:html.32775e4e7--></button></footer></dialog>
 <div id="error"></div><div id="loading" class="loading"><div><!--L10N:html.f375f8b3e--><span><!--L10N:html.85003d73d--></span></div>
 <div id="startupProgress" hidden><p id="startupProgressStatus" role="status"></p><progress id="startupStageBar" value="0" aria-labelledby="startupProgressStatus"></progress></div></div>
-<script type="module" id="simulator-code" src="./app.js?v=bd0aca32"></script>
+<script type="module" id="simulator-code" src="./app.js?v=67dda3b1"></script>
 <script>
 // A failed module fetch prevents the simulator's own startup handler from running.
 document.getElementById('simulator-code').addEventListener('error',()=>{
