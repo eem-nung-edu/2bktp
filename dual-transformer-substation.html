@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk"><head><meta name="rem-ui-revision" content="13"><meta charset="UTF-8"><meta name="app-version" content="V44.90-r176-r186.1"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10242b"><title><!--L10N:html.0e56dc142--></title>
+<html lang="uk"><head><meta name="rem-ui-revision" content="13"><meta charset="UTF-8"><meta name="app-version" content="V44.91-r177-r186.1"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10242b"><title><!--L10N:html.0e56dc142--></title>
 <script type="importmap">
 {"imports":{"three":"./three.module.js?v=186.1","./three.core.js":"./three.core.js?v=186.1"}}
 </script>
@@ -289,6 +289,8 @@ body #settingsPanel .settingsGraphics{margin-top:13.6px;padding-top:13.6px;backg
 body #settingsPanel details{border-top:1px solid var(--line);margin-top:13.6px}
 body #settingsPanel summary{min-height:40px;display:list-item;align-content:center}
 body #settingsPanel[data-panel-theme="light"] :is(option,optgroup){color:#172b4d;background:#fff}
+/* r178: settings outside the public list are local-host only (beats the inline display set by syncGraphicsControls). */
+body:not(.devHost) #settingsPanel .devOnly{display:none!important}
 @media(min-width:851px) and (pointer:fine){
  body #settingsPanel{left:auto;right:var(--desktop-panel-right);top:var(--panel-top,96px);bottom:var(--desktop-panel-bottom);width:438.48px;max-width:calc(100vw - 40.8px);height:calc(100dvh - var(--panel-top,96px) - var(--desktop-panel-bottom));max-height:calc(100dvh - var(--panel-top,96px) - var(--desktop-panel-bottom))}
  body:has(#settingsPanel:not([hidden])) .controlHelp{visibility:hidden}
@@ -627,7 +629,7 @@ body:not(.dispatcherHidden):not(.uiHidden) #dispatcherPanel.dualPanel[data-layou
 <h3 id="graphicsSettingsTitle"><!--L10N:settings.graphicsTitle--></h3>
 <p class="tiny"><!--L10N:graphics.optimizationHint--></p>
 <label class="qualitySetting"><span><!--L10N:html.ae18bcd26--></span><select id="qualitySelect" aria-label="" data-i18n-aria-label="html.ae18bcd26"><option value="low"><!--L10N:main.QUALITY.f3e3fb5da--></option><option value="high"><!--L10N:main.QUALITY.d9fb62a61--></option><option value="photorealistic"><!--L10N:main.QUALITY.photorealistic--></option></select></label>
-<div id="finishControls" role="group" aria-labelledby="finishTitle">
+<div id="finishControls" class="devOnly" role="group" aria-labelledby="finishTitle">
 <strong id="finishTitle"></strong>
 <div id="finishChoices">
 <div id="tankPowderRow"></div>
@@ -639,36 +641,36 @@ body:not(.dispatcherHidden):not(.uiHidden) #dispatcherPanel.dualPanel[data-layou
 </div>
 <p class="tiny" id="finishHint"></p>
 </div>
-<p id="qualityNote"></p><p id="modeSettingsNote" class="tiny"></p><p id="renderScaleHint" class="tiny"></p>
-<label class="qualitySetting" for="renderScale"><span><!--L10N:graphics.renderScale--> · <output id="renderScaleValue" for="renderScale">100%</output></span><input id="renderScale" aria-describedby="renderScaleHint" type="range" min="70" max="100" step="5" value="100"></label><label class="checkSetting"><input id="iblToggle" type="checkbox"><!--L10N:html.3e53fe606--></label><p id="iblNote" class="tiny"></p><div id="indoorShadowsSetting"><label class="checkSetting"><input id="indoorShadowsToggle" type="checkbox" aria-describedby="indoorShadowsNote"><span id="indoorShadowsLabel"></span></label><p id="indoorShadowsNote" class="tiny"></p></div><label class="checkSetting" id="bakedSunRow"><input id="bakedSun" type="checkbox"><span id="bakedSunLabel"></span></label><div id="shadowDetailControls">
+<p id="qualityNote"></p><p id="modeSettingsNote" class="tiny"></p><p id="renderScaleHint" class="tiny devOnly"></p>
+<label class="qualitySetting devOnly" for="renderScale"><span><!--L10N:graphics.renderScale--> · <output id="renderScaleValue" for="renderScale">100%</output></span><input id="renderScale" aria-describedby="renderScaleHint" type="range" min="70" max="100" step="5" value="100"></label><label class="checkSetting"><input id="iblToggle" type="checkbox"><!--L10N:html.3e53fe606--></label><p id="iblNote" class="tiny"></p><div id="indoorShadowsSetting"><label class="checkSetting"><input id="indoorShadowsToggle" type="checkbox" aria-describedby="indoorShadowsNote"><span id="indoorShadowsLabel"></span></label><p id="indoorShadowsNote" class="tiny"></p></div><label class="checkSetting devOnly" id="bakedSunRow"><input id="bakedSun" type="checkbox"><span id="bakedSunLabel"></span></label><div id="shadowDetailControls" class="devOnly">
 <label class="qualitySetting" for="shadowThreshold"><span><!--L10N:graphics.shadowThreshold--> · <output id="shadowThresholdValue" for="shadowThreshold">100%</output></span><input id="shadowThreshold" type="range" min="25" max="100" step="5" value="100" aria-describedby="shadowThresholdNote"></label>
 <p class="tiny" id="shadowThresholdNote"><!--L10N:graphics.shadowThresholdNote--></p>
 <label class="checkSetting"><input id="liveDoorShadows" type="checkbox" aria-describedby="liveDoorShadowsNote"><span><!--L10N:graphics.liveDoorShadows--></span></label>
 <p class="tiny" id="liveDoorShadowsNote"><!--L10N:graphics.liveDoorShadowsNote--></p>
 </div>
 <label class="checkSetting"><input id="hybridMaterialsToggle" type="checkbox"><!--L10N:graphics.hybrid--></label><label class="checkSetting"><input id="fpsToggle" type="checkbox"><!--L10N:html.f0faf0dc5--></label><label class="checkSetting"><input id="drawCallsToggle" type="checkbox"><!--L10N:graphics.drawCalls--></label>
-<div class="section" aria-labelledby="technicalEdgesTitle">
+<div class="section devOnly" aria-labelledby="technicalEdgesTitle">
 <strong id="technicalEdgesTitle"><!--L10N:graphics.equipmentClarity--></strong>
 <label class="checkSetting"><input id="technicalEdgesToggle" type="checkbox" aria-describedby="technicalEdgesNote"><span><!--L10N:graphics.technicalEdges--></span></label>
 <p id="technicalEdgesNote" class="tiny"></p>
 <label class="checkSetting"><input id="transparentCabinetsToggle" type="checkbox" autocomplete="off"><span><!--L10N:graphics.transparentCabinets--></span></label>
 </div>
-<div class="section" aria-labelledby="labelClarityTitle">
+<div class="section devOnly" aria-labelledby="labelClarityTitle">
 <strong id="labelClarityTitle"><!--L10N:graphics.labelClarity--></strong>
 <label class="checkSetting"><input id="labelSdfToggle" type="checkbox" aria-describedby="labelSdfNote"><span><!--L10N:graphics.labelSdfText--></span></label>
 <p id="labelSdfNote" class="tiny"></p>
 </div>
 <div class="section" aria-labelledby="wallSchemeTitle">
 <strong id="wallSchemeTitle"><!--L10N:graphics.wallScheme--></strong>
-<label class="checkSetting"><input id="schemeSdfToggle" type="checkbox" aria-describedby="schemeSdfNote"><span><!--L10N:graphics.sdfText--></span></label>
-<p id="schemeSdfNote" class="tiny"></p>
-<label class="checkSetting"><input id="schemeResolutionToggle" type="checkbox" aria-describedby="schemeResolutionNote"><span><!--L10N:graphics.highResolution--></span></label>
-<p id="schemeResolutionNote" class="tiny"></p>
+<label class="checkSetting devOnly"><input id="schemeSdfToggle" type="checkbox" aria-describedby="schemeSdfNote"><span><!--L10N:graphics.sdfText--></span></label>
+<p id="schemeSdfNote" class="tiny devOnly"></p>
+<label class="checkSetting devOnly"><input id="schemeResolutionToggle" type="checkbox" aria-describedby="schemeResolutionNote"><span><!--L10N:graphics.highResolution--></span></label>
+<p id="schemeResolutionNote" class="tiny devOnly"></p>
 <label class="checkSetting"><input id="schemeHVToggle" type="checkbox" aria-describedby="schemeHVNote"><span><!--L10N:graphics.schemeHV--></span></label>
 <p id="schemeHVNote" class="tiny"><!--L10N:graphics.schemeHVHint--></p>
-<div id="economyLightSetting" hidden><label class="qualitySetting" for="economySky0"><span><!--L10N:graphics.economySky--> · <output id="economySkyValue0" for="economySky0">2.35</output></span><input id="economySky0" type="range" min="0" max="4" step="0.05" value="2.35"></label>
+<div id="economyLightSetting" class="devOnly" hidden><label class="qualitySetting" for="economySky0"><span><!--L10N:graphics.economySky--> · <output id="economySkyValue0" for="economySky0">2.35</output></span><input id="economySky0" type="range" min="0" max="4" step="0.05" value="2.35"></label>
 <label class="qualitySetting" for="economySky1"><span><!--L10N:graphics.economyFill--> · <output id="economySkyValue1" for="economySky1">0.85</output></span><input id="economySky1" type="range" min="0" max="2" step="0.05" value="0.85"></label></div>
-<label class="qualitySetting" id="sunSetting" for="sunIntensity"><span><!--L10N:graphics.sunIntensity--> · <output id="sunIntensityValue" for="sunIntensity">3.35</output></span><input id="sunIntensity" type="range" min="0" max="6" step="0.05" value="3.35"></label>
+<label class="qualitySetting devOnly" id="sunSetting" for="sunIntensity"><span><!--L10N:graphics.sunIntensity--> · <output id="sunIntensityValue" for="sunIntensity">3.35</output></span><input id="sunIntensity" type="range" min="0" max="6" step="0.05" value="3.35"></label>
 <label class="qualitySetting" for="lampBrightness0"><span><span id="lampBrightnessLabel0"></span> · <output id="lampBrightnessValue0" for="lampBrightness0">100%</output></span><input id="lampBrightness0" type="range" min="0" max="200" step="5" value="100" aria-describedby="indoorBrightnessNote indoorLightingMode"></label>
 <label class="qualitySetting" for="lampBrightness1"><span><span id="lampBrightnessLabel1"></span> · <output id="lampBrightnessValue1" for="lampBrightness1">100%</output></span><input id="lampBrightness1" type="range" min="0" max="200" step="5" value="100" aria-describedby="indoorBrightnessNote indoorLightingMode"></label>
 <label class="qualitySetting" for="lampBrightness2"><span><span id="lampBrightnessLabel2"></span> · <output id="lampBrightnessValue2" for="lampBrightness2">100%</output></span><input id="lampBrightness2" type="range" min="0" max="200" step="5" value="100" aria-describedby="indoorBrightnessNote indoorLightingMode"></label>
@@ -678,7 +680,7 @@ body:not(.dispatcherHidden):not(.uiHidden) #dispatcherPanel.dualPanel[data-layou
 <p id="graphicsApplyStatus" class="tiny" role="status" aria-live="polite"></p>
 <button id="graphicsModeReset" type="button"><!--L10N:graphics.modeReset--></button>
 </div>
-<details><summary><!--L10N:html.1c1cffe37--></summary><pre id="graphicsReport" style="white-space:pre-wrap;font-size:calc(10px * var(--dispatcher-small-scale,1))"></pre><button id="refreshGraphicsReport"><!--L10N:html.01d177b54--></button><button id="retestQuality" type="button"><!--L10N:html.36b57989e--></button><p><!--L10N:html.40db3854d--></p></details></section></div></aside>
+<details class="devOnly"><summary><!--L10N:html.1c1cffe37--></summary><pre id="graphicsReport" style="white-space:pre-wrap;font-size:calc(10px * var(--dispatcher-small-scale,1))"></pre><button id="refreshGraphicsReport"><!--L10N:html.01d177b54--></button><button id="retestQuality" type="button"><!--L10N:html.36b57989e--></button><p><!--L10N:html.40db3854d--></p></details></section></div></aside>
 <output id="fpsOverlay" class="glass" aria-label="" data-i18n-aria-label="html.cda5e795d" hidden><!--L10N:main.setShowFps.56f8826a8--></output>
 <nav class="views glass hideable" aria-label="" data-i18n-aria-label="html.1ddff2033"><div class="row"><label for="viewSelect" class="viewLabel"><!--L10N:html.9e5cce4d1--></label><select id="viewSelect" aria-label="" data-i18n-aria-label="html.9e5cce4d1"><option value="" disabled><!--L10N:html.1cb3cccbb--></option><option value="outside" selected><!--L10N:main.drawNetwork.27ba9718f--></option><optgroup label="" data-i18n-label="html.9e65a70d0"><option value="entry"><!--L10N:html.68c29e6ff--></option><option value="entry1"><!--L10N:html.cd98e5e90--></option><option value="entry2"><!--L10N:html.2e35bc578--></option><option value="entry3"><!--L10N:html.168508f04--></option></optgroup><optgroup label="" data-i18n-label="html.390843d1a"><option value="hv"><!--L10N:html.d1ff56b78--></option><option value="hv2"><!--L10N:html.49b2d4a26--></option><option value="transformer"><!--L10N:html.274f943c8--></option><option value="transformer2"><!--L10N:html.d0cbfd738--></option><option value="lv"><!--L10N:html.53f106387--></option><option value="instruments"><!--L10N:html.33300e04a--></option><option value="askoe"><!--L10N:html.f4d28d72c--></option></optgroup><option value="above"><!--L10N:html.f57403e1e--></option></select><button id="walkButton" class="stanceButton" aria-pressed="false"><!--L10N:main.updateUI.d19153e22--></button><button id="crouchButton" class="stanceButton" aria-pressed="false"><!--L10N:main.updateUI.0709a89cd--></button><button id="cabinetTransparencyButton" type="button" aria-pressed="false" data-i18n-title="graphics.transparentCabinets"><!--L10N:graphics.transparentCabinetsButton--></button><button id="assistantToggle" aria-controls="assistantPanel" aria-expanded="false"><!--L10N:html.3bbc2b90c--></button></div></nav>
 <div id="controlHelp" class="controlHelp glass hideable"><b id="modeHelp"><!--L10N:main.updateUI.1c45872ef--></b><br><kbd><!--L10N:html.b8367e017--></kbd><!--L10N:html.4c1076a49--><br><kbd><!--L10N:main.buildTransformer.782fb2628--></kbd><!--L10N:html.e311d4016--><kbd><!--L10N:html.c5c38c1a9--></kbd><!--L10N:html.534fd649a--><kbd><!--L10N:html.48f7167a6--></kbd><!--L10N:html.c6ee22435--><br><kbd><!--L10N:html.cc8efbdc8--></kbd><!--L10N:html.d6b37f2a4--><kbd><!--L10N:html.944c61756--></kbd><!--L10N:html.681967e80--><kbd><!--L10N:main.atsDisplayRows.a8d50d393--></kbd><!--L10N:html.2fae1d3a3--><br><span id="flyHelp"><!--L10N:html.515e34337--><kbd><!--L10N:html.9392c51dd--></kbd><!--L10N:html.26eae805e--><kbd><!--L10N:html.3775cde5d--></kbd><!--L10N:html.bd0bd9007--></span><label class="dismissHelp"><input id="dismissControlHelp" type="checkbox"><!--L10N:html.a3a229bcb--></label></div>
@@ -809,7 +811,7 @@ body:not(.dispatcherHidden):not(.uiHidden) #dispatcherPanel.dualPanel[data-layou
 </div><footer class="theoryFooter"><span><!--L10N:html.d81ae589e--></span><button id="exitTheoryBottom"><!--L10N:html.32775e4e7--></button></footer></dialog>
 <div id="error"></div><div id="loading" class="loading"><div><!--L10N:html.f375f8b3e--><span><!--L10N:html.85003d73d--></span></div>
 <div id="startupProgress" hidden><p id="startupProgressStatus" role="status"></p><progress id="startupStageBar" value="0" aria-labelledby="startupProgressStatus"></progress></div></div>
-<script type="module" id="simulator-code" src="./app.js?v=f9a674be"></script>
+<script type="module" id="simulator-code" src="./app.js?v=bd0aca32"></script>
 <script>
 // A failed module fetch prevents the simulator's own startup handler from running.
 document.getElementById('simulator-code').addEventListener('error',()=>{
