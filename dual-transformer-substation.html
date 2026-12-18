@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk"><head><meta name="rem-ui-revision" content="13"><meta charset="UTF-8"><meta name="app-version" content="V44.92-r178-r186.1"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10242b"><title><!--L10N:html.0e56dc142--></title>
+<html lang="uk"><head><meta name="rem-ui-revision" content="13"><meta charset="UTF-8"><meta name="app-version" content="V44.92-r178-r186.1-mobile2"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10242b"><title><!--L10N:html.0e56dc142--></title>
 <script type="importmap">
 {"imports":{"three":"./three.module.js?v=186.1","./three.core.js":"./three.core.js?v=186.1"}}
 </script>
@@ -796,7 +796,13 @@ body #settingsPanel details.settingsGroup{border-radius:var(--radius-md)}
 </div>
 <p class="tiny" id="finishHint"></p>
 </div>
-<p id="qualityNote"></p><p id="modeSettingsNote" class="tiny"></p><p id="renderScaleHint" class="tiny devOnly"></p>
+<p id="qualityNote"></p>
+<div id="mobileDetailSettings" hidden>
+<label class="qualitySetting" for="mobileDpr"><span id="mobileDprLabel"></span>
+<select id="mobileDpr" aria-describedby="mobileSharpNote"><option value="0">Авто</option><option value="1.6">1.6×</option><option value="2">2×</option><option value="2.25">2.25×</option><option value="2.5">2.5×</option></select></label>
+<p class="tiny" id="mobileSharpNote"></p>
+<label class="checkSetting"><input id="mobileGrain" type="checkbox"><span id="mobileGrainLabel"></span></label>
+</div><p id="modeSettingsNote" class="tiny"></p><p id="renderScaleHint" class="tiny devOnly"></p>
 <label class="qualitySetting devOnly" for="renderScale"><span><!--L10N:graphics.renderScale--> · <output id="renderScaleValue" for="renderScale">100%</output></span><input id="renderScale" aria-describedby="renderScaleHint" type="range" min="70" max="100" step="5" value="100"></label><label class="checkSetting"><input id="lowHighDprToggle" type="checkbox" aria-describedby="lowHighDprNote"><span id="lowHighDprLabel"></span></label><p id="lowHighDprNote" class="tiny"></p><label class="checkSetting"><input id="iblToggle" type="checkbox"><!--L10N:html.3e53fe606--></label><p id="iblNote" class="tiny"></p><div id="indoorShadowsSetting"><label class="checkSetting"><input id="indoorShadowsToggle" type="checkbox" aria-describedby="indoorShadowsNote"><span id="indoorShadowsLabel"></span></label><p id="indoorShadowsNote" class="tiny"></p></div><label class="checkSetting devOnly" id="bakedSunRow"><input id="bakedSun" type="checkbox"><span id="bakedSunLabel"></span></label><div id="shadowDetailControls" class="devOnly">
 <label class="qualitySetting" for="shadowThreshold"><span><!--L10N:graphics.shadowThreshold--> · <output id="shadowThresholdValue" for="shadowThreshold">100%</output></span><input id="shadowThreshold" type="range" min="25" max="100" step="5" value="100" aria-describedby="shadowThresholdNote"></label>
 <p class="tiny" id="shadowThresholdNote"><!--L10N:graphics.shadowThresholdNote--></p>
@@ -985,7 +991,7 @@ body #settingsPanel details.settingsGroup{border-radius:var(--radius-md)}
 </div><footer class="theoryFooter"><span><!--L10N:html.d81ae589e--></span><button id="exitTheoryBottom"><!--L10N:html.32775e4e7--></button></footer></dialog>
 <div id="error"></div><div id="loading" class="loading"><div><!--L10N:html.f375f8b3e--><span><!--L10N:html.85003d73d--></span></div>
 <div id="startupProgress" hidden><p id="startupProgressStatus" role="status"></p><progress id="startupStageBar" value="0" aria-labelledby="startupProgressStatus"></progress></div></div>
-<script type="module" id="simulator-code" src="./app.js?v=65889f6f"></script>
+<script type="module" id="simulator-code" src="./app.js?v=6d56e865"></script>
 <script>
 // A failed module fetch prevents the simulator's own startup handler from running.
 document.getElementById('simulator-code').addEventListener('error',()=>{
