@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk"><head><meta name="rem-ui-revision" content="13"><meta charset="UTF-8"><meta name="app-version" content="V45.00-r186-r186.1-mobile103"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10242b"><title><!--L10N:html.0e56dc142--></title>
+<html lang="uk"><head><meta name="rem-ui-revision" content="13"><meta charset="UTF-8"><meta name="app-version" content="V45.00-r186-r186.1-ultra111"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10242b"><title><!--L10N:html.0e56dc142--></title>
 <script type="importmap">
 {"imports":{"three":"./three.module.js?v=186.1","./three.core.js":"./three.core.js?v=186.1"}}
 </script>
@@ -733,6 +733,7 @@ body #settingsPanel details.settingsGroup>summary::after{content:"▾";font-size
 body #settingsPanel details.settingsGroup[open]>summary{border-bottom:1px solid var(--line)}
 body #settingsPanel details.settingsGroup[open]>summary::after{transform:rotate(180deg)}
 body #settingsPanel .settingsGroupBody{padding:10px 12px 12px}
+body #settingsPanel .settingsSubtitle{margin:12px 0 4px;font-weight:600}
 body #settingsPanel[data-panel-theme="light"] details.settingsGroup{background:#fff!important;border-color:#cbd5e1!important}
 body #settingsPanel[data-panel-theme="light"] details.settingsGroup>summary{background:#f1f5f9!important;color:#172b4d!important}
 #toast{display:flex;align-items:center;gap:9px;border-left:3px solid var(--accent);max-width:min(460px,calc(100vw - 24px));transition:opacity .22s ease,transform .22s ease}
@@ -856,12 +857,12 @@ body #settingsPanel details.settingsGroup{border-radius:var(--radius-md)}
 <section class="settingsGraphics" aria-labelledby="graphicsSettingsTitle">
 <details class="settingsGroup" id="settingsSecGraphics" open><summary><span id="graphicsSettingsTitle"><!--L10N:settings.graphicsTitle--></span></summary><div class="settingsGroupBody">
 <p class="tiny"><!--L10N:graphics.optimizationHint--></p>
-<label class="qualitySetting"><span><!--L10N:html.ae18bcd26--></span><select id="qualitySelect" aria-label="" data-i18n-aria-label="html.ae18bcd26"><option value="low"><!--L10N:main.QUALITY.f3e3fb5da--></option><option value="high"><!--L10N:main.QUALITY.d9fb62a61--></option><option value="photorealistic"><!--L10N:main.QUALITY.photorealistic--></option></select></label>
-<div id="finishControls" class="devOnly" role="group" aria-labelledby="finishTitle">
+<label class="qualitySetting"><span><!--L10N:html.ae18bcd26--></span><select id="qualitySelect" aria-label="" data-i18n-aria-label="html.ae18bcd26"><option value="low"><!--L10N:main.QUALITY.f3e3fb5da--></option><option value="high"><!--L10N:main.QUALITY.d9fb62a61--></option><option value="photorealistic"><!--L10N:main.QUALITY.photorealistic--></option><option value="ultra" hidden disabled>Фотореалізм</option></select></label>
+<div id="finishControls" role="group" aria-labelledby="finishTitle">
 <strong id="finishTitle"></strong>
 <div id="finishChoices">
-<div id="tankPowderRow"></div>
-<label id="tankGrainSetting" class="qualitySetting" for="tankGrain">
+<div id="tankPowderRow" class="devOnly"></div>
+<label id="tankGrainSetting" class="qualitySetting devOnly" for="tankGrain">
 <span><span id="tankGrainLabel"></span> · <output id="tankGrainValue" for="tankGrain"></output></span>
 <input id="tankGrain" type="range">
 </label>
@@ -918,8 +919,16 @@ body #settingsPanel details.settingsGroup{border-radius:var(--radius-md)}
 <label class="qualitySetting devOnly" for="lampBrightness2"><span><span id="lampBrightnessLabel2"></span> · <output id="lampBrightnessValue2" for="lampBrightness2">100%</output></span><input id="lampBrightness2" type="range" min="0" max="200" step="5" value="100" aria-describedby="indoorBrightnessNote indoorLightingMode"></label>
 <label class="qualitySetting" for="indoorLightToneSelect"><span id="indoorLightToneLabel"></span><select id="indoorLightToneSelect"></select></label>
 <label class="qualitySetting" for="wallMaterialSelect"><span id="wallMaterialLabel"></span><select id="wallMaterialSelect"></select></label>
+<label class="qualitySetting" for="outerWallColorSelect"><span id="outerWallColorLabel"></span><select id="outerWallColorSelect"></select></label>
 <label class="qualitySetting" for="doorMaterialSelect"><span id="doorMaterialLabel"></span><select id="doorMaterialSelect"></select></label>
+<p class="settingsSubtitle" id="hvCabinetTitle"></p>
+<label class="qualitySetting" for="hvBodySelect"><span id="hvBodyLabel"></span><select id="hvBodySelect"></select></label>
+<label class="qualitySetting" for="doorPairSelect"><span id="doorPairLabel"></span><select id="doorPairSelect"></select></label>
 <label class="qualitySetting" for="doorColorSelect"><span id="doorColorLabel"></span><select id="doorColorSelect"></select></label>
+<label class="qualitySetting" id="doorLowerColorSetting" for="doorLowerColorSelect"><span id="doorLowerColorLabel"></span><select id="doorLowerColorSelect"></select></label>
+<p class="settingsSubtitle" id="lvCabinetTitle"></p>
+<label class="qualitySetting" for="lvBodySelect"><span id="lvBodyLabel"></span><select id="lvBodySelect"></select></label>
+<label class="qualitySetting" id="lvDoorColorSetting" for="lvDoorColorSelect"><span id="lvDoorColorLabel"></span><select id="lvDoorColorSelect"></select></label>
 <label class="qualitySetting devOnly" for="toneMapperSelect"><span id="toneMapperLabel"></span><select id="toneMapperSelect"></select></label>
 <label class="qualitySetting" for="indoorExposure"><span><span id="indoorExposureLabel"></span> · <output id="indoorExposureValue" for="indoorExposure">1.00×</output></span><input id="indoorExposure" type="range" min="0.70" max="1.50" step="0.02" value="1.00"></label>
 <label class="checkSetting devOnly"><input id="balancedLightingToggle" type="checkbox" aria-describedby="balancedLightingNote"><span id="balancedLightingLabel"></span></label>
@@ -1089,7 +1098,7 @@ body #settingsPanel details.settingsGroup{border-radius:var(--radius-md)}
 </div><footer class="theoryFooter"><span><!--L10N:html.d81ae589e--></span><button id="exitTheoryBottom"><!--L10N:html.32775e4e7--></button></footer></dialog>
 <div id="error"></div><div id="loading" class="loading"><div><!--L10N:html.f375f8b3e--><span><!--L10N:html.85003d73d--></span></div>
 <div id="startupProgress" hidden><p id="startupProgressStatus" role="status"></p><progress id="startupStageBar" value="0" aria-labelledby="startupProgressStatus"></progress></div></div>
-<script type="module" id="simulator-code" src="./app.js?v=9ae11d01"></script>
+<script type="module" id="simulator-code" src="./app.js?v=aac1443d"></script>
 <script>
 // A failed module fetch prevents the simulator's own startup handler from running.
 document.getElementById('simulator-code').addEventListener('error',()=>{
